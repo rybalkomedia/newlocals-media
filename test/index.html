@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Америка глазами иммигрантов — русскоязычное медиа о жизни, работе, бизнесе, переезде и адаптации в США через истории реальных людей.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://newlocals.media/test/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Америка глазами иммигрантов">
+  <meta property="og:description" content="Русскоязычное медиа о жизни, профессиях, бизнесе и иммиграции в США через истории реальных людей.">
+  <meta property="og:url" content="https://newlocals.media/test/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Америка глазами иммигрантов">
+  <meta name="twitter:description" content="Медиа о жизни, профессиях, бизнесе и иммиграции в США через истории реальных людей.">
+  <title>New Locals — тестовая версия сайта</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://newlocals.media/#organization",
+          "name": "Америка глазами иммигрантов",
+          "alternateName": "New Locals Media",
+          "url": "https://newlocals.media/",
+          "logo": "https://newlocals.media/assets/america-logo.png",
+          "description": "Русскоязычное медиа о жизни, работе, бизнесе, переезде и адаптации в США через истории реальных людей.",
+          "sameAs": [
+            "https://www.youtube.com/@Iliya_Rybalko",
+            "https://www.instagram.com/rybalko_iliya/",
+            "https://www.tiktok.com/@rybalko_ilia",
+            "https://t.me/Iliya_rybalko"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://newlocals.media/#website",
+          "url": "https://newlocals.media/",
+          "name": "Америка глазами иммигрантов",
+          "inLanguage": "ru",
+          "publisher": {
+            "@id": "https://newlocals.media/#organization"
+          }
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #191a19;
+      --surface: rgba(255, 255, 255, .055);
+      --surface-strong: rgba(255, 255, 255, .085);
+      --text: #f7f7f4;
+      --muted: #b7b8b4;
+      --accent: #e6b970;
+      --accent-soft: rgba(230, 185, 112, .12);
+      --line: rgba(255, 255, 255, .13);
+      --display: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--background);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      filter: blur(125px);
+      pointer-events: none;
+      opacity: .11;
+    }
+
+    body::before { top: -280px; right: -220px; background: #b88b51; }
+    body::after { bottom: -330px; left: -270px; background: #6f5735; }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 3;
+      min-height: 0;
+      padding: clamp(22px, 4vh, 38px) 0 18px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      width: min(1180px, calc(100% - 40px));
+      max-width: none;
+      align-items: center;
+      gap: 30px;
+      margin: 0 auto;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, .2);
+    }
+
+    .brand-home { display: block; justify-self: start; }
+
+    .brand-logo {
+      display: block;
+      width: clamp(185px, 19vw, 250px);
+      height: auto;
+      margin: 0;
+    }
+
+    .hero-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 2.4vw, 32px);
+    }
+
+    .hero-nav a {
+      color: rgba(255, 255, 255, .78);
+      font-size: 13px;
+      font-weight: 720;
+      text-decoration: none;
+      transition: color .18s;
+    }
+
+    .hero-nav a:hover { color: var(--accent); }
+
+    .hero-nav .nav-primary {
+      padding: 9px 14px;
+      border: 1px solid rgba(230, 185, 112, .68);
+      border-radius: 999px;
+      color: #f0c982;
+    }
+
+    .hero-socials {
+      display: flex;
+      align-items: center;
+      justify-self: end;
+      gap: 8px;
+    }
+
+    .hero-socials a {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 50%;
+      color: rgba(255, 255, 255, .74);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      text-decoration: none;
+      transition: color .18s, border-color .18s, background .18s, transform .18s;
+    }
+
+    .hero-socials svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .hero-socials .social-instagram svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+    }
+
+    .hero-socials a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(230, 185, 112, .72);
+      background: rgba(230, 185, 112, .1);
+      color: #efc985;
+    }
+
+    .hero-note {
+      margin: 72px 0 0;
+      color: #868984;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 108px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #efc985;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(38px, 4.8vw, 62px);
+      font-weight: 760;
+      line-height: .96;
+      letter-spacing: -.048em;
+    }
+
+    .section-intro {
+      max-width: 700px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--text);
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s, background .18s, color .18s;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: #171816; }
+    .button-secondary { background: rgba(255, 255, 255, .035); color: #efc985; }
+
+    .button[aria-disabled="true"] { opacity: .65; cursor: default; }
+    .button[aria-disabled="true"]:hover { transform: none; }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr);
+      gap: clamp(48px, 8vw, 110px);
+      align-items: start;
+    }
+
+    .about-copy { color: var(--muted); font-size: clamp(17px, 1.65vw, 20px); }
+    .about-copy p { margin: 0 0 22px; }
+    .about-copy p:last-child { margin-bottom: 0; }
+
+    .manifesto {
+      padding: 28px 30px;
+      margin-top: 34px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 15px 15px 0;
+      background: linear-gradient(90deg, var(--accent-soft), rgba(255, 255, 255, .025));
+      color: #e7e3da;
+    }
+
+    .manifesto strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 19px;
+    }
+
+    .manifesto p { margin: 0; }
+
+    .story-scroll {
+      position: relative;
+      width: 100vw;
+      height: 420vh;
+      margin-left: calc(50% - 50vw);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .story-stage {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100svh;
+      min-height: 620px;
+      overflow: hidden;
+      background: #101110;
+    }
+
+    .story-visual {
+      position: relative;
+      flex: 1 1 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .story-backgrounds,
+    .story-background,
+    .story-shade {
+      position: absolute;
+      inset: 0;
+    }
+
+    .story-background {
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      transform: scale(1.045);
+      transition: opacity .65s ease, transform 1.1s ease;
+    }
+
+    .story-background.is-active { opacity: 1; transform: scale(1); }
+
+    .story-video {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      background: #101110;
+    }
+
+    .story-video[hidden] { display: none; }
+
+    .story-shade {
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(13, 14, 13, .96) 0%, rgba(13, 14, 13, .78) 34%, rgba(13, 14, 13, .16) 76%),
+        linear-gradient(0deg, rgba(13, 14, 13, .72), transparent 46%);
+    }
+
+    .story-content {
+      position: relative;
+      z-index: 2;
+      width: min(1180px, calc(100% - 40px));
+      height: 100%;
+      margin: 0 auto;
+    }
+
+    .story-panel {
+      position: absolute;
+      top: 54%;
+      left: 0;
+      width: min(650px, 58vw);
+      opacity: 0;
+      transform: translateY(calc(-50% + 16px));
+      transition: opacity .3s ease, transform .38s ease;
+      pointer-events: none;
+      text-shadow: 0 3px 24px rgba(0, 0, 0, .55);
+    }
+
+    .story-panel.is-active {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+
+    .story-panel h2 {
+      max-width: 640px;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(40px, 4.8vw, 60px);
+      font-weight: 760;
+      line-height: .9;
+      letter-spacing: -.058em;
+    }
+
+    .story-panel h2 em {
+      color: var(--accent);
+      font-family: var(--display);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -.035em;
+    }
+
+    .story-panel p {
+      max-width: 540px;
+      margin: 24px 0 0;
+      color: #d0d1cc;
+      font-size: clamp(17px, 1.6vw, 21px);
+    }
+
+    .story-index {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .story-footer {
+      position: absolute;
+      right: 0;
+      bottom: clamp(28px, 5vh, 55px);
+      left: 0;
+    }
+
+    .story-hint {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      color: rgba(255, 255, 255, .62);
+      font-size: 11px;
+      font-weight: 720;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .story-progress {
+      height: 2px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .24);
+    }
+
+    .story-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--accent);
+      transition: width .12s linear;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .stat {
+      min-height: 150px;
+      padding: 24px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .stats-section { padding: 40px 0 54px; }
+
+    .stats-section .stats-grid { margin-top: 0; }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 16px;
+      color: #fff;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .stat span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+
+    .episode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .episode-card {
+      display: block;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, .035);
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: none;
+      transition: transform .28s cubic-bezier(.2, .75, .25, 1), border-color .22s, background .22s;
+    }
+
+    .episode-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(230, 185, 112, .72);
+      background: rgba(255, 255, 255, .09);
+    }
+
+    .episode-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.001);
+      transition: transform .55s cubic-bezier(.2, .72, .25, 1);
+    }
+
+    .episode-card:hover img,
+    .episode-card:focus-visible img {
+      transform: scale(1.055);
+    }
+
+    .episode-copy { padding: 18px; }
+    .episode-copy h3 {
+      margin: 0 0 8px;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 23px;
+      font-weight: 760;
+      line-height: 1.08;
+      letter-spacing: -.025em;
+    }
+    .episode-copy p { margin: 0; color: #aaaca8; font-size: 14px; }
+    .episodes-action { margin-top: 30px; text-align: center; }
+
+    #episodes { padding: 62px 0 76px; }
+    #heroes { padding: 68px 0 54px; }
+
+    .heroes-strip {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(92px, 1fr));
+      gap: clamp(14px, 2vw, 28px);
+      align-items: start;
+      margin-top: 42px;
+    }
+
+    #heroes > .eyebrow { text-align: center; }
+
+    #heroes > .section-intro {
+      margin-right: auto;
+      margin-left: auto;
+      text-align: center;
+    }
+
+    .hero-person {
+      display: block;
+      min-width: 0;
+      color: inherit;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .hero-portrait {
+      position: relative;
+      display: grid;
+      width: 100%;
+      aspect-ratio: 1;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .16), transparent 28%),
+        linear-gradient(145deg, #4b453b, #222422 60%, #141514);
+      box-shadow: inset 0 0 0 6px rgba(0, 0, 0, .12);
+      color: #e9c98f;
+      font-size: clamp(19px, 2vw, 30px);
+      font-weight: 820;
+      letter-spacing: -.04em;
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+
+    .hero-portrait::after {
+      content: "";
+      position: absolute;
+      inset: auto 8% 7% 8%;
+      height: 38%;
+      border-radius: 50% 50% 38% 38%;
+      background: rgba(0, 0, 0, .2);
+      filter: blur(1px);
+    }
+
+    .hero-portrait span { position: relative; z-index: 1; }
+    .hero-portrait.has-photo::after { display: none; }
+    .hero-portrait.has-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--portrait-position, center);
+      filter: grayscale(1) brightness(.78) contrast(1.06);
+      transform: translate(var(--portrait-shift-x, 0), var(--portrait-shift-y, 0)) scale(var(--portrait-scale, 1));
+      transform-origin: var(--portrait-origin, center);
+      transition: filter .28s ease, transform .28s ease;
+    }
+
+    .hero-person:not(.hero-total):hover .hero-portrait,
+    .hero-person:not(.hero-total):focus-visible .hero-portrait {
+      transform: translateY(-5px) scale(1.04);
+      border-color: rgba(230, 185, 112, .9);
+      box-shadow:
+        0 0 0 5px rgba(230, 185, 112, .08),
+        0 12px 38px rgba(230, 185, 112, .24),
+        0 18px 42px rgba(0, 0, 0, .42);
+    }
+
+    .hero-person:not(.hero-total):hover .hero-portrait img,
+    .hero-person:not(.hero-total):focus-visible .hero-portrait img {
+      filter: grayscale(0) brightness(1.05) contrast(1.03) saturate(1.08);
+      transform: translate(var(--portrait-shift-x, 0), var(--portrait-shift-y, 0)) scale(calc(var(--portrait-scale, 1) * 1.035));
+    }
+
+    .hero-person:not(.hero-total):hover .hero-name,
+    .hero-person:not(.hero-total):focus-visible .hero-name {
+      color: #f2d49e;
+    }
+
+    .hero-person:focus-visible {
+      outline: 2px solid rgba(230, 185, 112, .9);
+      outline-offset: 8px;
+      border-radius: 12px;
+    }
+
+    .hero-name {
+      margin: 12px 0 0;
+      color: #ddded9;
+      font-size: 14px;
+      font-weight: 680;
+      line-height: 1.2;
+    }
+
+    .hero-name small {
+      display: block;
+      margin-top: 3px;
+      color: #8f918d;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .hero-total .hero-portrait {
+      border-color: rgba(230, 185, 112, .35);
+      background: transparent;
+      box-shadow: none;
+      color: var(--accent);
+      font-size: clamp(28px, 3.2vw, 40px);
+    }
+
+    .hero-total .hero-portrait::after { display: none; }
+    .hero-total .hero-portrait span { line-height: 1; }
+    .hero-total .hero-name { color: var(--muted); font-weight: 580; }
+
+    .story-stills {
+      padding: 4px 0 52px;
+    }
+
+    .stills-rail {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: clamp(200px, 24vw, 290px);
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+    }
+
+    .stills-rail::-webkit-scrollbar { display: none; }
+
+    .still-card {
+      position: relative;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .04);
+      color: #fff;
+      font: inherit;
+      text-align: left;
+      cursor: default;
+    }
+
+    .still-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.01);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .paths {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .path-card {
+      display: flex;
+      min-height: 310px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(28px, 4vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .path-card:first-child {
+      border-color: rgba(230, 185, 112, .38);
+      background: linear-gradient(145deg, rgba(230, 185, 112, .13), rgba(255, 255, 255, .045));
+    }
+
+    .path-card h3 {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(31px, 3.2vw, 44px);
+      font-weight: 760;
+      line-height: .98;
+      letter-spacing: -.04em;
+    }
+    .path-card p { max-width: 470px; margin: 18px 0 28px; color: var(--muted); font-size: 17px; }
+    .path-card .button { margin-top: auto; }
+
+    .project-manifesto {
+      padding-top: clamp(48px, 6vw, 76px);
+      padding-bottom: clamp(50px, 7vw, 84px);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .manifesto-inner {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .project-manifesto .eyebrow { margin-bottom: 24px; }
+
+    .project-manifesto .story-stills {
+      margin-top: 34px;
+      padding: 0;
+      text-align: left;
+    }
+
+    .manifesto-copy {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .manifesto-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 1.55vw, 20px);
+      line-height: 1.72;
+    }
+
+    .manifesto-copy strong {
+      color: #eee7dc;
+      font-weight: 720;
+    }
+
+    .manifesto-copy .manifesto-mission {
+      margin-top: 18px;
+    }
+
+    .team-layout {
+      margin-top: 28px;
+    }
+
+    #participation { padding: 38px 0 32px; border-top: 0; }
+
+    #participationTitle {
+      font-size: clamp(30px, 3.7vw, 46px);
+      text-align: center;
+    }
+    .team-section { padding-top: 22px; padding-bottom: 76px; border-top: 0; }
+
+    .team-shell {
+      padding: 0;
+    }
+
+    .team-title {
+      font-size: 14px;
+      letter-spacing: .13em;
+      text-align: center;
+    }
+
+    .team-intro {
+      max-width: 620px;
+      margin: 16px auto 0;
+      color: var(--muted);
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .team-statement {
+      max-width: 720px;
+      margin: 0 0 38px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 4vw, 52px);
+    }
+
+    .team-profile { display: flex; flex-direction: column; text-align: center; }
+    .team-profile h3 {
+      margin: 0 0 8px;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(27px, 2.8vw, 38px);
+      font-weight: 760;
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+    .team-role { margin: 0 0 12px; color: #efc985; font-size: 13px; font-weight: 780; letter-spacing: .035em; text-transform: uppercase; }
+    .team-description { min-height: 96px; margin: 0 auto 24px; color: var(--muted); font-size: 15px; }
+
+    .team-avatar {
+      display: grid;
+      width: min(145px, 58%);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(230, 185, 112, .46);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 25%, rgba(255, 255, 255, .19), transparent 26%),
+        linear-gradient(145deg, #b98b50, #6a5134 52%, #242522);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, .3);
+      color: #fbf4e8;
+      font-size: clamp(34px, 4vw, 58px);
+      font-weight: 830;
+      letter-spacing: -.05em;
+    }
+
+    .team-profile .team-avatar { margin-top: auto; }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition:
+        opacity .65s ease var(--reveal-delay, 0ms),
+        transform .75s cubic-bezier(.2, .72, .25, 1) var(--reveal-delay, 0ms);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stat.reveal-item {
+      opacity: 0;
+      transform: translateY(58px) scale(.94);
+      transition: none;
+    }
+
+    .stat.reveal-item:nth-child(1) { --stat-delay: 0ms; }
+    .stat.reveal-item:nth-child(2) { --stat-delay: 115ms; }
+    .stat.reveal-item:nth-child(3) { --stat-delay: 230ms; }
+    .stat.reveal-item:nth-child(4) { --stat-delay: 345ms; }
+
+    .stat.reveal-item.is-visible {
+      animation: stat-rise .78s cubic-bezier(.18, .82, .24, 1) var(--stat-delay) both;
+    }
+
+    @keyframes stat-rise {
+      0% { opacity: 0; transform: translateY(58px) scale(.94); }
+      62% { opacity: 1; transform: translateY(-9px) scale(1.012); }
+      82% { opacity: 1; transform: translateY(3px) scale(.998); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      padding: 24px;
+      place-items: center;
+      background: rgba(7, 8, 8, .88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .video-modal[hidden] { display: none; }
+
+    .video-dialog {
+      position: relative;
+      width: min(1100px, 100%);
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 18px;
+      background: #111313;
+      box-shadow: 0 30px 100px rgba(0, 0, 0, .55);
+    }
+
+    .video-frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .video-close {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      display: grid;
+      width: 44px;
+      min-height: 44px;
+      padding: 0;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 50%;
+      background: #f5f3ee;
+      color: #171816;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 42px 0 46px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      display: block;
+      width: min(185px, 55vw);
+      height: auto;
+      margin: 0 auto 24px;
+      opacity: .92;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      margin-bottom: 12px;
+    }
+
+    .footer-links a { color: #efc985; font-weight: 700; text-decoration: none; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 900px) {
+      .hero-socials { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .episode-grid { grid-template-columns: repeat(2, 1fr); }
+      .heroes-strip {
+        grid-template-columns: repeat(9, 112px);
+        margin-right: calc((100vw - min(1180px, calc(100vw - 40px))) / -2);
+        padding-right: 30px;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: none;
+      }
+      .heroes-strip::-webkit-scrollbar { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      main { width: min(100% - 22px, 680px); }
+      .hero { padding: 18px 0 12px; }
+      .hero-inner {
+        display: flex;
+        width: calc(100% - 24px);
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 13px;
+      }
+      .brand-logo { width: min(125px, 34vw); }
+      .hero-nav { flex: 0 0 auto; gap: 9px; }
+      .hero-nav a { font-size: 11px; white-space: nowrap; }
+      .hero-nav a:nth-child(2) { display: none; }
+      .hero-nav .nav-primary { padding: 7px 10px; }
+      .hero-note { margin-top: 54px; }
+      .section { padding: 64px 0; }
+      .about-layout { grid-template-columns: 1fr; gap: 30px; }
+      .about-copy { font-size: 17px; }
+      .manifesto { padding: 24px 22px; }
+      .story-scroll { height: 450svh; }
+      .story-stage { min-height: 620px; }
+      .story-backgrounds {
+        top: 74px;
+        right: 0;
+        bottom: auto;
+        left: 0;
+        height: 51%;
+        overflow: hidden;
+      }
+      .story-background { background-position: 68% center; }
+      .story-video {
+        top: 74px;
+        right: auto;
+        bottom: auto;
+        left: 0;
+        width: auto;
+        max-width: none;
+        height: 51%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: 0 50%;
+        transform: translate3d(calc(74vw - max(67.1svh, 416px)), 0, 0);
+      }
+      .story-content { width: calc(100% - 32px); }
+      .story-panel {
+        top: auto;
+        bottom: 68px;
+        width: min(94%, 560px);
+        transform: translateY(14px);
+        text-shadow: none;
+      }
+      .story-panel.is-active { transform: translateY(0); }
+      .story-panel h2 { font-size: clamp(32px, 10vw, 44px); }
+      .story-panel p {
+        max-width: 360px;
+        margin-top: 14px;
+        font-size: 15px;
+        line-height: 1.48;
+      }
+      .story-index { margin-bottom: 10px; font-size: 10px; }
+      .story-shade {
+        background:
+          linear-gradient(0deg, #101110 0%, #101110 26%, rgba(16, 17, 16, .88) 35%, transparent 52%, transparent 72%, rgba(16, 17, 16, .94) 100%);
+      }
+      .story-footer { bottom: 18px; }
+      .story-hint { font-size: 8px; letter-spacing: .1em; }
+      .stats-section { padding: 34px 0 44px; }
+      #heroes { padding: 58px 0 40px; }
+      .story-stills { padding: 2px 0 40px; }
+      .stills-rail { grid-auto-columns: min(76vw, 280px); }
+      #participation { padding: 28px 0 26px; }
+      .project-manifesto { padding-top: 44px; padding-bottom: 58px; }
+      .manifesto-copy p { font-size: 16px; line-height: 1.62; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 135px; padding: 21px 17px; }
+      .episode-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: min(82vw, 330px);
+        gap: 12px;
+        margin-right: -11px;
+        padding-right: 22px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: none;
+      }
+      .episode-grid::-webkit-scrollbar { display: none; }
+      .episode-card { scroll-snap-align: start; }
+      .episode-card:hover { transform: none; }
+      .heroes-strip {
+        grid-template-columns: repeat(9, 104px);
+        gap: 18px;
+        margin-top: 32px;
+        margin-right: -11px;
+        padding-right: 22px;
+      }
+      .hero-name { font-size: 13px; }
+      .paths { grid-template-columns: 1fr; }
+      .path-card { min-height: 285px; border-radius: 18px; }
+      .founders-grid { gap: 14px; }
+      .video-modal { padding: 10px; }
+      .video-dialog { padding: 8px; }
+      .video-close { top: 8px; right: 8px; z-index: 2; }
+    }
+
+    @media (max-width: 520px) {
+      .hero-nav a:first-child { display: none; }
+      #participation { padding-bottom: 26px; }
+      .team-section { padding-top: 16px; padding-bottom: 52px; }
+      .team-shell { padding: 0; }
+      #teamTitle { font-size: 12px; }
+      .team-intro { max-width: 330px; margin-top: 12px; font-size: 13px; line-height: 1.5; }
+      .team-layout { margin-top: 24px; }
+      .founders-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .team-profile h3 { margin-bottom: 6px; font-size: clamp(16px, 4.8vw, 21px); }
+      .team-role {
+        min-height: 31px;
+        margin-bottom: 8px;
+        font-size: 8px;
+        line-height: 1.3;
+        letter-spacing: .02em;
+      }
+      .team-description {
+        min-height: 105px;
+        margin-bottom: 14px;
+        font-size: 10px;
+        line-height: 1.4;
+      }
+      .team-avatar { width: min(92px, 88%); box-shadow: 0 14px 34px rgba(0, 0, 0, .26); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .story-background,
+      .story-panel { transition: none; }
+      .reveal-item { opacity: 1; transform: none; transition: none; }
+      .stat.reveal-item.is-visible { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="hero-inner">
+        <a class="brand-home" href="#about" aria-label="Америка глазами иммигрантов — на первый экран">
+          <img class="brand-logo" src="../assets/america-logo.png" alt="Америка глазами иммигрантов">
+        </a>
+        <nav class="hero-nav" aria-label="Основные разделы">
+          <a href="#episodes">Выпуски</a>
+          <a href="#participation">Сотрудничество</a>
+          <a class="nav-primary be-hero-link" href="../be-hero/">Стать героем</a>
+        </nav>
+        <nav class="hero-socials" aria-label="Социальные сети">
+          <a class="social-instagram" href="https://www.instagram.com/rybalko_iliya/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5"/><circle cx="12" cy="12" r="4.15"/><circle cx="17.45" cy="6.65" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://t.me/Iliya_rybalko" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.3 18.5 20c-.2 1.2-.9 1.5-1.9.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.2 14 1.5 12.5c-1-.3-1-1 .2-1.5L20 3.9c.9-.3 1.7.2 1.6-.6Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@rybalko_ilia" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 2c.3 2.6 1.8 4.2 4.4 4.4v3.1a8.8 8.8 0 0 1-4.4-1.1v6.2a6.3 6.3 0 1 1-5.4-6.2v3.2a3.2 3.2 0 1 0 2.2 3V2h3.2Z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@Iliya_Rybalko" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="section" id="episodes" aria-label="Выпуски">
+      <p class="eyebrow">Выпуски</p>
+      <p class="section-intro">Шесть разных способов увидеть Америку — через профессию, характер, выбор и место, которое человек сделал своим.</p>
+
+      <div class="episode-grid">
+        <button class="episode-card" type="button" data-video-id="dj2gjyJxyYs" aria-label="Смотреть выпуск Один день с копом в Америке">
+          <img src="https://i.ytimg.com/vi/dj2gjyJxyYs/maxresdefault.jpg" alt="Один день с копом в Америке">
+          <div class="episode-copy">
+            <h3>Один день с копом в Америке</h3>
+            <p>Как устроена работа полиции США и что остаётся за пределами обычного взгляда.</p>
+          </div>
+        </button>
+        <button class="episode-card" type="button" data-video-id="dIQ4jvRhXPM" aria-label="Смотреть выпуск об армии США">
+          <img src="https://i.ytimg.com/vi/dIQ4jvRhXPM/maxresdefault.jpg" alt="История Ивана Руденко и армии США">
+          <div class="episode-copy">
+            <h3>Армия США изнутри</h3>
+            <p>Опыт Ивана Руденко, служба и взгляд на американскую систему без дистанции.</p>
+          </div>
+        </button>
+        <button class="episode-card" type="button" data-video-id="B3I19OY3ZfA" aria-label="Смотреть выпуск о жизни на лодке">
+          <img src="https://i.ytimg.com/vi/B3I19OY3ZfA/maxresdefault.jpg" alt="Жизнь на лодке в США">
+          <div class="episode-copy">
+            <h3>Дом, который всегда в пути</h3>
+            <p>Как устроена жизнь на лодке и почему привычный адрес нужен не каждому.</p>
+          </div>
+        </button>
+        <button class="episode-card" type="button" data-video-id="niZFxjP5GLc" aria-label="Смотреть выпуск Дальнобойщик в США">
+          <img src="https://i.ytimg.com/vi/niZFxjP5GLc/maxresdefault.jpg" alt="Дальнобойщик в США">
+          <div class="episode-copy">
+            <h3>Дальнобойщик в США</h3>
+            <p>Американские дороги, реальные доходы и жизнь водителя изнутри.</p>
+          </div>
+        </button>
+        <button class="episode-card" type="button" data-video-id="pGV8R9EzU_E" aria-label="Смотреть выпуск Как простой работяга делает 5000 долларов в день">
+          <img src="https://i.ytimg.com/vi/pGV8R9EzU_E/maxresdefault.jpg" alt="Как простой работяга делает 5000 долларов в день">
+          <div class="episode-copy">
+            <h3>Как работяга делает $5 000 в день</h3>
+            <p>История человека, который начал с нуля и построил своё дело в США.</p>
+          </div>
+        </button>
+        <button class="episode-card" type="button" data-video-id="Vd0ScTl6X94" aria-label="Смотреть выпуск об Аляске">
+          <img src="https://i.ytimg.com/vi/Vd0ScTl6X94/maxresdefault.jpg" alt="Жизнь на Аляске">
+          <div class="episode-copy">
+            <h3>Аляска глазами тех, кто здесь живёт</h3>
+            <p>Большая земля, особый ритм и повседневность вдали от привычной Америки.</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="episodes-action">
+        <a class="button button-secondary" href="#episodes">Смотреть выпуски</a>
+      </div>
+    </section>
+
+    <section class="section project-manifesto" aria-labelledby="manifestoTitle">
+      <div class="manifesto-inner">
+        <h2 class="eyebrow" id="manifestoTitle">О проекте</h2>
+        <div class="manifesto-copy">
+          <p><strong>«Америка глазами иммигрантов»</strong> — русскоязычное медиа об иммиграции и жизни в США: работе, профессиях, бизнесе и адаптации на новом месте. Мы снимаем героев в их среде и показываем их путь — от первых сложностей до того, как они выстраивают новую жизнь.</p>
+          <p class="manifesto-mission"><strong>Наша миссия</strong> — показывать Америку без идеализации и предубеждений, а иммиграцию — без упрощений: с её возможностями, трудностями и реальным опытом адаптации. Через истории людей мы помогаем зрителю лучше понимать страну и принимать собственные решения осознаннее.</p>
+        </div>
+      </div>
+
+      <div class="story-stills" id="stills" aria-label="Кадры из выпусков">
+        <div class="stills-rail" id="stillsRail">
+          <figure class="still-card">
+            <img src="https://i.ytimg.com/vi/dj2gjyJxyYs/maxresdefault.jpg" alt="Кадр из выпуска о работе полиции США" loading="lazy">
+          </figure>
+          <figure class="still-card">
+            <img src="https://i.ytimg.com/vi/dIQ4jvRhXPM/maxresdefault.jpg" alt="Кадр из выпуска об армии США" loading="lazy">
+          </figure>
+          <figure class="still-card">
+            <img src="https://i.ytimg.com/vi/B3I19OY3ZfA/maxresdefault.jpg" alt="Кадр из выпуска о жизни на лодке в США" loading="lazy">
+          </figure>
+          <figure class="still-card">
+            <img src="https://i.ytimg.com/vi/niZFxjP5GLc/maxresdefault.jpg" alt="Кадр из выпуска о дальнобойщике в США" loading="lazy">
+          </figure>
+          <figure class="still-card">
+            <img src="https://i.ytimg.com/vi/pGV8R9EzU_E/maxresdefault.jpg" alt="Кадр из выпуска о бизнесе в США" loading="lazy">
+          </figure>
+          <figure class="still-card">
+            <img src="https://i.ytimg.com/vi/Vd0ScTl6X94/maxresdefault.jpg" alt="Кадр из выпуска о жизни на Аляске" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-scroll" id="about" aria-label="О проекте">
+      <div class="story-stage">
+        <div class="story-visual">
+        <div class="story-backgrounds" aria-hidden="true">
+          <div class="story-background is-active" data-story-background="0" style="background-image: url('https://i.ytimg.com/vi/dj2gjyJxyYs/maxresdefault.jpg')"></div>
+          <div class="story-background" data-story-background="1" style="background-image: url('https://i.ytimg.com/vi/pGV8R9EzU_E/maxresdefault.jpg')"></div>
+          <div class="story-background" data-story-background="2" style="background-image: url('https://i.ytimg.com/vi/Vd0ScTl6X94/maxresdefault.jpg')"></div>
+          <div class="story-background" data-story-background="3" style="background-image: url('https://i.ytimg.com/vi/niZFxjP5GLc/maxresdefault.jpg')"></div>
+        </div>
+        <video class="story-video" id="storyVideo" muted playsinline preload="auto" aria-hidden="true" src="https://aileadr.com/landing-next/assets/cinema/leadr-film-1440.mp4"></video>
+        <div class="story-shade" aria-hidden="true"></div>
+        <div class="story-content">
+          <div class="story-panel is-active" data-story-panel="0">
+            <span class="story-index">01 · КТО МЫ</span>
+            <h2>Медиа<br><em>об иммигрантах</em></h2>
+            <p>Рассказываем о людях, которые живут, работают и строят своё дело в США.</p>
+          </div>
+
+          <div class="story-panel" data-story-panel="1">
+            <span class="story-index">02 · НАША ОПТИКА</span>
+            <h2>Показываем жизнь<br><em>изнутри</em></h2>
+            <p>Не ограничиваемся разговором в студии: проводим день рядом с героем, в его настоящей среде.</p>
+          </div>
+
+          <div class="story-panel" data-story-panel="2">
+            <span class="story-index">03 · ЧТО МЫ СНИМАЕМ</span>
+            <h2>Профессии, бизнес<br><em>и личный путь</em></h2>
+            <p>Показываем работу, своё дело, дом, город и решения, которые обычно остаются за кадром.</p>
+          </div>
+
+          <div class="story-panel" data-story-panel="3">
+            <span class="story-index">04 · ЗАЧЕМ</span>
+            <h2>Живая энциклопедия<br><em>иммиграции</em></h2>
+            <p>Собираем разные взгляды и личные истории, чтобы показывать Америку объёмно — без деления на исключительно хорошую или плохую.</p>
+          </div>
+
+          <div class="story-footer">
+            <div class="story-hint"><span>Листайте, чтобы увидеть проект</span><span id="storyCounter">01 / 04</span></div>
+            <div class="story-progress" aria-hidden="true"><span id="storyProgress"></span></div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stats-section" id="project-scale" aria-label="Проект в цифрах">
+      <div class="stats-grid">
+        <div class="stat"><strong>150 тыс.+</strong><span>подписчиков на наших площадках</span></div>
+        <div class="stat"><strong>14 млн+</strong><span>просмотров полноформатных выпусков</span></div>
+        <div class="stat"><strong>80+</strong><span>больших историй и выпусков</span></div>
+        <div class="stat"><strong>3 млн+</strong><span>часов просмотра полноформатных выпусков</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="heroes" aria-labelledby="peopleTitle">
+      <h2 class="eyebrow" id="peopleTitle">Герои проекта</h2>
+      <p class="section-intro">Предприниматели, артисты, спортсмены, авторы и профессионалы с разным опытом жизни в США.</p>
+      <div class="heroes-strip" aria-label="Известные герои проекта">
+        <a class="hero-person" href="https://www.instagram.com/anatoly.vlasov/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Анатолия Власова" title="Instagram: @anatoly.vlasov">
+          <div class="hero-portrait has-photo" aria-hidden="true"><img src="../assets/heroes/anatoly-vlasov.jpg" alt=""></div>
+          <p class="hero-name">Анатолий Власов<small>«Столица мира»</small></p>
+        </a>
+        <a class="hero-person" href="https://www.instagram.com/varlamov/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Ильи Варламова" title="Instagram: @varlamov">
+          <div class="hero-portrait has-photo" aria-hidden="true"><img src="../assets/heroes/ilya-varlamov.jpg" alt=""></div>
+          <p class="hero-name">Илья Варламов</p>
+        </a>
+        <a class="hero-person" href="https://www.instagram.com/rodeoanna/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Анны Роде" title="Instagram: @rodeoanna">
+          <div class="hero-portrait has-photo" aria-hidden="true"><img src="../assets/heroes/anna-rode.jpg" alt="" style="--portrait-position: center 19%; --portrait-scale: 2.04; --portrait-origin: 58% 27%"></div>
+          <p class="hero-name">Анна Роде</p>
+        </a>
+        <a class="hero-person" href="https://www.instagram.com/dimagordey/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Димы Гордея" title="Instagram: @dimagordey">
+          <div class="hero-portrait has-photo" aria-hidden="true"><img src="../assets/heroes/dima-gordey.png" alt="" style="--portrait-position: center 18%"></div>
+          <p class="hero-name">Дима Гордей</p>
+        </a>
+        <a class="hero-person" href="https://www.instagram.com/tairtairtair/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Таира Мамедова" title="Instagram: @tairtairtair">
+          <div class="hero-portrait has-photo" aria-hidden="true"><img src="../assets/heroes/tair-mamedov.jpg" alt="" style="--portrait-position: center 26%"></div>
+          <p class="hero-name">Таир Мамедов</p>
+        </a>
+        <a class="hero-person" href="https://www.instagram.com/rudenkohawaii/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Ивана Руденко" title="Instagram: @rudenkohawaii">
+          <div class="hero-portrait has-photo" aria-hidden="true"><img src="../assets/heroes/ivan-rudenko.jpg" alt=""></div>
+          <p class="hero-name">Иван Руденко</p>
+        </a>
+        <a class="hero-person" href="https://www.instagram.com/olymarkes/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Оли Маркес" title="Instagram: @olymarkes">
+          <div class="hero-portrait has-photo" aria-hidden="true"><img src="../assets/heroes/olya-marquez.webp" alt="" style="--portrait-position: center 34%"></div>
+          <p class="hero-name">Оля Маркес</p>
+        </a>
+        <a class="hero-person" href="https://www.instagram.com/amiran696969/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Амирана Сардарова" title="Instagram: @amiran696969">
+          <div class="hero-portrait has-photo" aria-hidden="true"><img src="../assets/heroes/amiran-sardarov.jpg" alt=""></div>
+          <p class="hero-name">Амиран Сардаров</p>
+        </a>
+        <div class="hero-person hero-total">
+          <div class="hero-portrait" aria-hidden="true"><span>50+</span></div>
+          <p class="hero-name">героев проекта</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="participation" aria-labelledby="participationTitle">
+      <h2 id="participationTitle">Стать частью истории</h2>
+      <div class="paths">
+        <article class="path-card">
+          <h3>Рассказать свою историю</h3>
+          <p>Если у вас интересная профессия или бизнес в США, расскажите о себе. Мы изучим заявку и свяжемся, если история подойдёт для выпуска.</p>
+          <a class="button button-primary be-hero-link" href="../be-hero/">Стать героем</a>
+        </article>
+        <article class="path-card">
+          <h3>Сотрудничество</h3>
+          <p>Для брендов, экспертов и локального бизнеса: интервью о человеке или компании, рекламные интеграции, спецпроекты и партнёрство с выпусками.</p>
+          <a class="button button-secondary" href="#participation">Смотреть форматы</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section team-section" aria-labelledby="teamTitle" hidden>
+      <div class="team-shell">
+        <h2 class="eyebrow team-title" id="teamTitle">Команда проекта</h2>
+        <p class="team-intro">Люди, которые отвечают за героев, содержание и развитие проекта.</p>
+        <div class="team-layout">
+          <div class="founders-grid">
+            <article class="team-profile">
+              <h3>Илья</h3>
+              <p class="team-role">Сооснователь / ведущий</p>
+              <p class="team-description">Лицо проекта: находит героев, приезжает к ним и проживает историю вместе со зрителем.</p>
+              <div class="team-avatar" aria-label="Место для фотографии Ильи">И</div>
+            </article>
+            <article class="team-profile">
+              <h3>Александр</h3>
+              <p class="team-role">Сооснователь / продюсер</p>
+              <p class="team-description">Отвечает за содержание, драматургию, полный производственный цикл и развитие медиа.</p>
+              <div class="team-avatar" aria-label="Место для фотографии Александра">А</div>
+            </article>
+            <article class="team-profile">
+              <h3>Алина</h3>
+              <p class="team-role">Коммуникации / партнёрства</p>
+              <p class="team-description">Связывает проект с будущими героями, рекламодателями и партнёрами.</p>
+              <div class="team-avatar" aria-label="Место для фотографии Алины">А</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="footer">
+      <img class="footer-logo" src="../assets/america-logo.png" alt="Америка глазами иммигрантов">
+      <nav class="footer-links" aria-label="Социальные сети проекта">
+        <a href="https://www.youtube.com/@Iliya_Rybalko" target="_blank" rel="noopener noreferrer">YouTube&nbsp;↗</a>
+        <a href="https://www.youtube.com/@Iliya_Rybalko_Shorts" target="_blank" rel="noopener noreferrer">YouTube Shorts&nbsp;↗</a>
+        <a href="https://www.instagram.com/rybalko_iliya/" target="_blank" rel="noopener noreferrer">Instagram Ильи&nbsp;↗</a>
+        <a href="https://www.instagram.com/iliyarybalko/" target="_blank" rel="noopener noreferrer">Instagram выпусков&nbsp;↗</a>
+        <a href="https://www.tiktok.com/@rybalko_ilia" target="_blank" rel="noopener noreferrer">TikTok&nbsp;↗</a>
+        <a href="https://t.me/Iliya_rybalko" target="_blank" rel="noopener noreferrer">Telegram&nbsp;↗</a>
+      </nav>
+      <p>Америка глазами иммигрантов — документальное медиа о жизни в США.</p>
+    </footer>
+  </main>
+
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Просмотр выпуска" hidden>
+    <div class="video-dialog">
+      <button class="video-close" id="videoClose" type="button" aria-label="Закрыть видео">×</button>
+      <iframe class="video-frame" id="videoFrame" title="Выпуск проекта" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    const currentQuery = window.location.search;
+    for (const link of document.querySelectorAll(".be-hero-link")) {
+      if (currentQuery) link.href = `../be-hero/${currentQuery}`;
+    }
+    for (const link of document.querySelectorAll(".preserve-query")) {
+      if (currentQuery) link.href = `${link.getAttribute("href")}${currentQuery}`;
+    }
+
+    const storySection = document.querySelector(".story-scroll");
+    const storyStage = document.querySelector(".story-stage");
+    const introHero = document.querySelector(".hero");
+    const episodesSection = document.querySelector("#episodes");
+    const scaleSection = document.querySelector("#project-scale");
+    if (storySection && episodesSection) episodesSection.before(storySection);
+    if (storySection && scaleSection) storySection.after(scaleSection);
+    if (storyStage && introHero) storyStage.prepend(introHero);
+
+    for (const link of document.querySelectorAll('.hero-nav a[href^="#"]')) {
+      link.addEventListener("click", event => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = "auto";
+        target.scrollIntoView({ block: "start" });
+        window.history.pushState(null, "", link.getAttribute("href"));
+        window.requestAnimationFrame(() => {
+          document.documentElement.style.scrollBehavior = previousScrollBehavior;
+        });
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      const revealItems = [...document.querySelectorAll(
+        ".stat, .episode-card, .hero-person, .still-card, .path-card, .team-profile, .section > .eyebrow, .section > h2, .section > .section-intro, .project-manifesto .manifesto-inner > *"
+      )];
+      revealItems.forEach((item, index) => {
+        item.classList.add("reveal-item");
+        item.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
+      });
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: .12, rootMargin: "0px 0px -5% 0px" });
+      revealItems.forEach(item => revealObserver.observe(item));
+    }
+    const storyPanels = [...document.querySelectorAll("[data-story-panel]")];
+    const storyBackgrounds = [...document.querySelectorAll("[data-story-background]")];
+    const storyProgress = document.querySelector("#storyProgress");
+    const storyCounter = document.querySelector("#storyCounter");
+    const storyVideo = document.querySelector("#storyVideo");
+    const storyVideoStops = [1.4375, 6.5319, 12.9592, 17.4, 21.8391];
+    const storyTextSwitchPoints = [0, .14, .43, .66];
+    let activeStoryIndex = -1;
+    let storyFrameRequested = false;
+
+    storyVideo?.addEventListener("loadedmetadata", () => {
+      storyVideo.pause();
+      storyVideo.currentTime = storyVideoStops[0];
+      requestStoryUpdate();
+    });
+
+    storyVideo?.addEventListener("error", () => {
+      storyVideo.hidden = true;
+    });
+
+    function updateStory() {
+      storyFrameRequested = false;
+      if (!storySection) return;
+
+      const rect = storySection.getBoundingClientRect();
+      const scrollDistance = Math.max(rect.height - window.innerHeight, 1);
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollDistance));
+      const videoSceneProgress = progress * (storyVideoStops.length - 1);
+      const videoSceneIndex = Math.min(storyVideoStops.length - 2, Math.floor(videoSceneProgress));
+      const progressInsideScene = Math.min(1, videoSceneProgress - videoSceneIndex);
+      const sceneStart = storyVideoStops[videoSceneIndex];
+      const sceneEnd = storyVideoStops[videoSceneIndex + 1];
+      const targetVideoTime = sceneStart + (sceneEnd - sceneStart) * progressInsideScene;
+      let activeIndex = 0;
+      storyTextSwitchPoints.forEach((point, index) => {
+        if (progress >= point) activeIndex = index;
+      });
+
+      storyPanels.forEach((panel, index) => panel.classList.toggle("is-active", index === activeIndex));
+      storyBackgrounds.forEach((background, index) => background.classList.toggle("is-active", index === activeIndex));
+      activeStoryIndex = activeIndex;
+      if (storyVideo?.readyState >= 1 && Math.abs(storyVideo.currentTime - targetVideoTime) > .035) {
+        storyVideo.pause();
+        storyVideo.currentTime = targetVideoTime;
+      }
+      storyProgress.style.width = `${progress * 100}%`;
+      storyCounter.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(storyPanels.length).padStart(2, "0")}`;
+    }
+
+    function requestStoryUpdate() {
+      if (storyFrameRequested) return;
+      storyFrameRequested = true;
+      window.requestAnimationFrame(updateStory);
+    }
+
+    window.addEventListener("scroll", requestStoryUpdate, { passive: true });
+    window.addEventListener("resize", requestStoryUpdate);
+    updateStory();
+
+    const videoModal = document.querySelector("#videoModal");
+    const videoFrame = document.querySelector("#videoFrame");
+    const videoClose = document.querySelector("#videoClose");
+    let lastVideoTrigger = null;
+
+    function openVideo(button) {
+      lastVideoTrigger = button;
+      videoFrame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.videoId}?autoplay=1&rel=0`;
+      videoModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      videoClose.focus();
+    }
+
+    function closeVideo() {
+      videoModal.hidden = true;
+      videoFrame.src = "";
+      document.body.style.overflow = "";
+      lastVideoTrigger?.focus();
+    }
+
+    for (const card of document.querySelectorAll("[data-video-id]")) {
+      card.addEventListener("click", () => openVideo(card));
+    }
+
+    const stillsRail = document.querySelector("#stillsRail");
+    stillsRail?.addEventListener("wheel", event => {
+      const maxScrollLeft = stillsRail.scrollWidth - stillsRail.clientWidth;
+      if (maxScrollLeft <= 0) return;
+
+      const movement = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      const atStart = stillsRail.scrollLeft <= 1;
+      const atEnd = stillsRail.scrollLeft >= maxScrollLeft - 1;
+      if ((movement < 0 && atStart) || (movement > 0 && atEnd)) return;
+
+      event.preventDefault();
+      stillsRail.scrollLeft += movement * 1.35;
+    }, { passive: false });
+
+    videoClose.addEventListener("click", closeVideo);
+    videoModal.addEventListener("click", event => {
+      if (event.target === videoModal) closeVideo();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !videoModal.hidden) closeVideo();
+    });
+  </script>
+</body>
+</html>
