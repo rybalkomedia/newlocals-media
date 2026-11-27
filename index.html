@@ -120,8 +120,11 @@
     .hero-host figcaption span {margin-top:4px;color:#f1e8d9;font-size:15px}
     @media(max-width:760px){
       .hero{padding:28px 0 32px}
-      .hero-layout{grid-template-columns:minmax(0,1fr);gap:0}
-      .hero-host{display:none}
+      .hero-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+      .hero-host img{aspect-ratio:3/2;object-position:center top}
+      .hero-host figcaption{padding:34px 16px 13px}
+      .hero-host figcaption strong{font-size:20px}
+      .hero-host figcaption span{font-size:13px}
       .hero-story .hero-meta{gap:6px 10px;font-size:12px}
       .hero-story h1{font-size:clamp(30px,8.5vw,44px);margin-top:16px}
       .hero-story .hero-lead{margin-top:12px;font-size:15px;line-height:1.5}
