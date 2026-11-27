@@ -118,7 +118,20 @@
     .hero-host figcaption strong,.hero-host figcaption span {display:block}
     .hero-host figcaption strong {font-size:24px}
     .hero-host figcaption span {margin-top:4px;color:#f1e8d9;font-size:15px}
-    @media(max-width:760px){.hero-layout{grid-template-columns:1fr}.hero-host figcaption{padding-inline:18px}}
+    @media(max-width:760px){
+      .hero{padding:28px 0 32px}
+      .hero-layout{grid-template-columns:minmax(0,1fr);gap:0}
+      .hero-host{display:none}
+      .hero-story .hero-meta{gap:6px 10px;font-size:12px}
+      .hero-story h1{font-size:clamp(30px,8.5vw,44px);margin-top:16px}
+      .hero-story .hero-lead{margin-top:12px;font-size:15px;line-height:1.5}
+      .hero-story .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+      .hero-story .hero-actions .button{min-height:44px;padding:6px 8px;font-size:clamp(12px,3.4vw,14px);text-align:center}
+      .project-totals{gap:8px;margin-top:16px}
+      .project-totals li{padding:12px;border-radius:14px}
+      .project-totals strong{font-size:clamp(22px,5.7vw,30px)}
+      .project-totals span{margin-top:5px;font-size:13px}
+    }
     .episode-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
