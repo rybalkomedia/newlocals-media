@@ -402,13 +402,15 @@
       main [id]{scroll-margin-top:108px}
     }
     .placement-note {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 24px;margin:18px 0 0;padding:clamp(18px,3vw,30px);border-radius:20px}
-    .placement-note h3 {margin:0;font-size:clamp(20px,2.6vw,30px);line-height:1.15;letter-spacing:-.025em}
+    .placement-note :is(h2,h3) {margin:0;font-size:clamp(20px,2.6vw,30px);line-height:1.15;letter-spacing:-.025em}
     .placement-note p {max-width:56ch;margin:9px 0 0;font-size:15px;line-height:1.5}
-    .reels-note {background:#e9dfcd;color:#29241a}
+    .reels-note {border:1px solid #444136;background:#24241f;color:#f3eee4}
+    .reels-note p {color:#d0cabf}
     .reels-platforms {display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-    .reels-platforms a {display:inline-flex;padding:7px 11px;border:1px solid #93816b;border-radius:999px;color:inherit;font-size:13px;font-weight:750;text-decoration:none}
-    .reels-platforms a:is(:hover,:focus-visible) {background:#dcd0bb;text-decoration:underline}
-    .hero-invitation {border:1px dashed #937447;background:#201d17}
+    .reels-platforms a {display:inline-flex;padding:7px 11px;border:1px solid #635644;border-radius:999px;color:inherit;font-size:13px;font-weight:750;text-decoration:none}
+    .reels-platforms a:is(:hover,:focus-visible) {background:#30291f;text-decoration:underline}
+    #suggest-story {padding-block:0 clamp(26px,4vw,48px);border-top:0}
+    .hero-invitation {margin-top:0;border:1px solid #514535;background:#24241f}
     .hero-invitation p {color:#d0cabf}
     .hero-invitation .button {justify-self:start;text-align:center}
     @media(max-width:760px){.placement-note {grid-template-columns:1fr}}
@@ -713,8 +715,8 @@
         </div>
         <aside class="placement-note reels-note" aria-labelledby="reels-note-heading">
           <div>
-            <h3 id="reels-note-heading">Рилсы из фильма выходят на всех наших видеоплощадках</h3>
-            <p>В пакет фильма входят 10 коротких роликов. На каждой площадке они дают новым зрителям возможность познакомиться с вами и вашим делом.</p>
+            <h3 id="reels-note-heading">Короткие ролики из фильма</h3>
+            <p>В пакет фильма входят 10 коротких роликов. Публикуем их на наших видеоплощадках.</p>
           </div>
           <ul class="reels-platforms" aria-label="Видеоплощадки проекта">
             <li><a href="https://www.youtube.com/@Iliya_Rybalko/shorts">YouTube Shorts</a></li>
@@ -747,10 +749,15 @@
             <a href="https://youtu.be/0ZbPJCLnFfM" target="_blank" rel="noopener noreferrer">Смотреть выпуск целиком <span aria-hidden="true">↗</span></a>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="suggest-story" aria-labelledby="hero-invitation-heading">
+      <div class="shell">
         <aside class="placement-note hero-invitation" aria-labelledby="hero-invitation-heading">
           <div>
-            <h3 id="hero-invitation-heading">Стать героем можно бесплатно</h3>
-            <p>Есть история о жизни, работе или бизнесе в США? Расскажите нам о себе. Если ваша история подойдёт для выпуска, команда свяжется с вами.</p>
+            <h2 id="hero-invitation-heading">Есть история для выпуска?</h2>
+            <p>Расскажите нам о своей жизни, работе или бизнесе в США. Если редакция выберет вашу историю, участие в выпуске бесплатное.</p>
           </div>
           <a class="button" href="be-hero/">Предложить историю</a>
         </aside>
