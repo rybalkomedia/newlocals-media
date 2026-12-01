@@ -17,7 +17,6 @@
     .formats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.format-card{min-height:440px;display:flex;flex-direction:column;padding:30px;border:1px solid rgba(17,17,15,.08);border-radius:28px;background:rgba(255,255,255,.62);transition:transform .25s ease,box-shadow .25s ease}.format-card:hover{transform:translateY(-7px);box-shadow:0 24px 50px rgba(35,32,25,.09)}.format-number{color:var(--accent-dark);font-size:12px;font-weight:900;letter-spacing:.1em}.format-card h3{margin:auto 0 0;font-size:34px;line-height:.98;letter-spacing:-.05em}.format-card p{margin:17px 0 0;color:var(--muted);line-height:1.55}.format-card a{margin-top:24px;font-weight:850;text-decoration:none}
     .scale{display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;border-radius:40px;background:#111210;color:#fff}.scale-copy{padding:clamp(28px,4vw,52px)}.scale .eyebrow{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.05)}.scale h2{margin:26px 0 0;font-size:clamp(38px,5.2vw,64px);line-height:1;letter-spacing:-.05em}.scale p{margin:22px 0 0;color:#adafaa;font-size:16px;line-height:1.65}.scale .button{margin-top:30px;background:#fff;color:var(--ink)}.scale-stats{display:grid;grid-template-columns:1fr 1fr;background:#1b1c19}.scale-stat{display:flex;flex-direction:column;justify-content:space-between;min-height:158px;padding:24px;border-left:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}.scale-stat strong{color:#e9b76c;font-size:clamp(38px,4.4vw,58px);letter-spacing:-.055em}.scale-stat span{max-width:160px;color:#c3c5bf;font-size:13px;line-height:1.45}
     .topics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.topic{padding:22px;border:1px solid rgba(17,17,15,.08);border-radius:22px;background:rgba(255,255,255,.42)}.topic small{color:var(--accent-dark);font-weight:900}.topic h3{margin:24px 0 0;font-size:22px;line-height:1.12;letter-spacing:-.025em}.contact{padding:clamp(44px,6vw,76px) 0;background:linear-gradient(145deg,#edf0fa,#f7eee0)}.contact-inner{max-width:820px;margin:0 auto;text-align:center}.contact h2{margin:28px 0 0;font-size:clamp(44px,6vw,76px);line-height:.98;letter-spacing:-.055em}.contact p{max-width:640px;margin:24px auto 0;color:var(--muted);font-size:17px;line-height:1.65}.contact .button{margin-top:32px}footer{padding:38px 0;background:#111210;color:#fff}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.footer-inner img{width:175px}.footer-inner p{margin:0;color:#8f918b;font-size:12px}
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
     /* New Locals visual system: the reference layout stays, the project identity returns. */
     body{background:radial-gradient(circle at 78% 4%,rgba(230,185,112,.08),transparent 29%),#171817;color:#f3f3ef}
     .topbar-wrap{border-color:rgba(255,255,255,.08);background:rgba(23,24,23,.9)}
@@ -39,7 +38,7 @@
     footer{border-top:1px solid rgba(255,255,255,.08);background:#0f100f}
     @media(max-width:980px){.topbar{grid-template-columns:1fr auto}.topnav{display:none}.hero-proof{grid-template-columns:1fr 1fr}.proof-card.wide{grid-column:1/-1}.product{grid-template-columns:1fr}.dark-card{min-height:430px}.formats{grid-template-columns:1fr 1fr}.format-card:first-child{grid-column:1/-1}.scale{grid-template-columns:1fr}.topics{grid-template-columns:1fr 1fr}}
     @media(max-width:680px){.shell{width:min(100% - 24px,620px)}.topbar{min-height:68px}.brand{width:150px}.topbar .button{min-height:40px;padding:0 15px;font-size:12px}.hero{padding:42px 0}.hero h1{margin-top:30px;font-size:clamp(42px,12.5vw,58px)}.hero-lead{font-size:16px}.hero-proof{grid-template-columns:1fr 1fr;gap:10px;margin-top:54px}.proof-card{min-height:160px;padding:20px;border-radius:22px}.proof-card.wide{display:block}.audience-list{margin-top:26px}.audience-row{grid-template-columns:92px 1fr}.section{padding:44px 0}.section-intro{margin-bottom:26px}.section-intro h2{font-size:38px}.section-intro p{font-size:15px}.product{gap:30px}.product-copy h2{font-size:40px}.product-copy>p{font-size:16px}.dark-card{min-height:380px;padding:28px;border-radius:26px}.dark-card h3{margin-top:50px;font-size:33px}.formats{grid-template-columns:1fr}.format-card:first-child{grid-column:auto}.format-card{min-height:330px}.scale{border-radius:26px}.scale-copy{padding:34px 28px}.scale h2{font-size:40px}.scale-stat{min-height:126px;padding:18px}.topics{grid-template-columns:1fr 1fr}.topic{padding:17px}.topic h3{font-size:18px}.contact{padding:48px 0}.contact h2{font-size:44px}.footer-inner{flex-direction:column;text-align:center}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     .hero-proof { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
     .metric { margin: 0; padding: 20px 18px; border-top: 2px solid #e6b970; font-size: clamp(22px, 2.1vw, 31px); line-height: 1.18; }
     .metric b, .price { color: #e6b970; }
@@ -335,8 +334,8 @@
     .partner-intro {margin:0 0 26px;text-align:left}
     .partner-intro h2 {margin:0;color:#fff;font-size:clamp(28px,4vw,48px);line-height:1.05;letter-spacing:-.045em}
     .partner-intro p {margin:12px 0 0;color:#c3c0b7;font-size:clamp(14px,1.7vw,16px);line-height:1.5}
-    .integration-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .integration-grid .format-card {min-height:0}
+    .integration-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .integration-grid .format-card {min-height:0;padding:clamp(18px,2.3vw,30px)}
     .integration-grid .case-cover {
       display:block;
       width:100%;
@@ -347,8 +346,39 @@
       border-radius:12px;
       background:#151613;
     }
+    .case-cover-annotated {
+      position:relative;
+      overflow:hidden;
+      container-type:inline-size;
+      margin:0;
+    }
+    .case-cover-annotated img {
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transform:scale(1.16);
+      transform-origin:center bottom;
+    }
+    .case-cover-annotated figcaption {
+      position:absolute;
+      inset:auto 0 0;
+      padding:18px 4% 3.5%;
+      color:#fff;
+      background:linear-gradient(transparent,rgba(0,0,0,.72));
+      font-size:clamp(10px,3.1cqw,16px);
+      font-weight:700;
+      line-height:1.2;
+    }
+    .case-cover-annotated figcaption strong {
+      display:block;
+      font-size:clamp(17px,7.7cqw,40px);
+      font-weight:850;
+      line-height:1;
+      letter-spacing:-.045em;
+    }
     .integration-grid .case-type {margin:0 0 10px;color:#e6b970;font-size:13px;font-weight:750}
-    @media(max-width:680px){.integration-grid{grid-template-columns:1fr}}
+    @media(max-width:820px){.integration-grid{grid-template-columns:1fr}}
     .testimonials-header {
       display:flex;
       align-items:center;
@@ -473,10 +503,87 @@
     .hero-invitation p {color:#d0cabf}
     .hero-invitation .button {justify-self:start;text-align:center}
     @media(max-width:760px){.placement-note {grid-template-columns:1fr}}
+    .partner-logos {padding:clamp(28px,4vw,48px) 0;background:#121312}
+    .partner-logo-list {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:clamp(16px,2.5vw,28px) clamp(20px,4vw,48px);
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+    .partner-logo-list li {
+      display:grid;
+      min-width:0;
+      min-height:70px;
+      place-items:center;
+    }
+    .partner-logo-list img {
+      display:block;
+      width:100%;
+      max-width:var(--logo-width,150px);
+      height:var(--logo-height,46px);
+      object-fit:contain;
+      filter:grayscale(1);
+    }
+    .partner-logo-list .logo-white {filter:brightness(0) invert(1)}
+    .partner-logo-list .logo-off-limits {filter:grayscale(1) contrast(.64) brightness(1.2)}
+    .partner-logo-list .logo-fuse {--logo-height:34px;--logo-width:112px;filter:brightness(1.35)}
+    .partner-wordmark {
+      display:grid;
+      gap:4px;
+      color:#fff;
+      text-align:center;
+    }
+    .partner-wordmark strong {
+      font-size:15px;
+      font-weight:900;
+      font-style:italic;
+      line-height:1;
+      letter-spacing:-.04em;
+      text-transform:uppercase;
+      white-space:nowrap;
+      -webkit-text-stroke:.35px currentColor;
+    }
+    .partner-wordmark span {
+      color:#dedede;
+      font-size:10px;
+      font-weight:600;
+      line-height:1.2;
+    }
+    @media(max-width:560px) {
+      .partner-logo-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .partner-logo-list li {min-height:58px}
+    }
     #contact-heading {margin:0;font-size:clamp(30px,5.8vw,68px);line-height:1.05;text-wrap:balance}
     #contact-heading span {color:#e6b970}
     .contact-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
     .contact .contact-actions .button {margin-top:0}
+    @media (prefers-reduced-motion:no-preference) {
+      .reveal-on-scroll {animation:rise-into-view .55s cubic-bezier(.2,.7,.25,1) both}
+      @keyframes rise-into-view {
+        from {opacity:0;translate:0 18px}
+        to {opacity:1;translate:0 0}
+      }
+    }
+    @media (any-hover:hover) and (prefers-reduced-motion:no-preference) {
+      :is(.project-totals li,.story-points li,.channel-metrics li,.audience-panels article,.placement-option,.hero-person) {
+        transition:transform .28s cubic-bezier(.2,.7,.25,1),border-color .28s,box-shadow .28s;
+      }
+      :is(.project-totals li,.story-points li,.channel-metrics li,.audience-panels article,.placement-option,.hero-person):hover {
+        transform:translateY(-9px);
+      }
+      :is(.channel-metrics li,.placement-option):hover,
+      #audience .audience-panels article:hover {
+        border-color:#937447;
+        box-shadow:0 12px 24px rgba(0,0,0,.26);
+      }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      :is(.button,.episode-card,.episode-card img,.format-card) {transition:none}
+      :is(.button,.episode-card,.format-card):hover,
+      .episode-card:is(:hover,:focus-visible) img {transform:none}
+    }
   </style>
 </head>
 <body id="top">
@@ -781,17 +888,37 @@
       </div>
     </section>
 
+    <section class="section partner-logos" id="trusted-by" aria-label="Партнёры проекта">
+      <div class="shell">
+        <ul class="partner-logo-list" role="list">
+          <li>
+            <span class="partner-wordmark">
+              <strong>Major Rentals</strong>
+              <span>Аренда автомобилей<br>в Лос-Анджелесе</span>
+            </span>
+          </li>
+          <li><img src="assets/partners/armoglaze.png" alt="ArmoGlaze" loading="lazy"></li>
+          <li><img class="logo-fuse" src="assets/partners/fuse-service.svg" alt="Fuse Service" loading="lazy"></li>
+          <li><img class="logo-white" src="assets/partners/leadr-ai.png" alt="Leadr AI" loading="lazy"></li>
+          <li><img class="logo-white" src="assets/partners/manna.svg" alt="Manna" loading="lazy"></li>
+          <li><img class="logo-white" src="assets/partners/gorilla-energy.png" alt="Gorilla Energy" style="--logo-height:60px;--logo-width:94px" loading="lazy"></li>
+          <li><img class="logo-off-limits" src="assets/partners/off-limits-tours.png" alt="Off Limits Tours" style="--logo-height:60px;--logo-width:120px" loading="lazy"></li>
+          <li><img src="assets/partners/start-cdl.svg" alt="Start CDL" style="--logo-height:58px;--logo-width:108px" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section" id="partner" aria-labelledby="partner-heading">
       <div class="shell">
         <header class="partner-intro">
           <h2 id="partner-heading">Примеры сотрудничества</h2>
-          <p>Подбираем формат под вашу задачу.<br>Интеграция в выпуск или фильм о вас.</p>
+          <p>Интеграция с ведущим, отдельный выпуск и размещение готового рекламного ролика.</p>
         </header>
         <div class="integration-grid">
           <article class="format-card">
             <img class="case-cover" src="assets/major-rental-case-cover.png"
               alt="Игорь рядом с красным автомобилем" width="1672" height="941" loading="lazy" decoding="async">
-            <p class="case-type">Рекламная интеграция</p>
+            <p class="case-type">Интеграция с ведущим</p>
             <h3>Major Rental</h3>
             <p><strong>Аренда автомобилей в Лос-Анджелесе</strong> · три года сотрудничества</p>
             <ul class="case-points">
@@ -815,6 +942,20 @@
               <li><strong>Продолжение.</strong> Вместе запустили рекламные кампании.</li>
             </ul>
             <a class="button button-secondary" href="https://www.youtube.com/watch?v=ZAzQRZUgW_8" target="_blank" rel="noopener noreferrer">Смотреть выпуск целиком&nbsp;→</a>
+          </article>
+          <article class="format-card" id="gorilla-energy">
+            <figure class="case-cover case-cover-annotated">
+              <img src="assets/gorilla-energy-case-cover.png" alt="Спортсмен пьёт из банки в кадре рекламного ролика" width="2048" height="1082" loading="lazy" decoding="async">
+              <figcaption><strong>Gorilla Energy</strong>Энергетический напиток</figcaption>
+            </figure>
+            <p class="case-type">Рекламная вставка</p>
+            <h3>Gorilla Energy</h3>
+            <p><strong>Выпуск «Дальнобойщик в США»</strong></p>
+            <ul class="case-points">
+              <li>Партнёр предоставил готовый рекламный ролик.</li>
+              <li>Илья сделал короткую подводку, и мы встроили ролик в выпуск.</li>
+            </ul>
+            <a class="button button-secondary" href="https://youtu.be/niZFxjP5GLc?t=82" target="_blank" rel="noopener noreferrer">Смотреть вставку с 1:22&nbsp;→</a>
           </article>
         </div>
       </div>
@@ -876,7 +1017,7 @@
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-heading"><div class="shell contact-inner reveal"><h2 id="contact-heading">Готовы к <span>сотрудничеству?</span></h2><p>Расскажите нам о своём бизнесе и задаче. Ответим в ближайшее время, подберём формат размещения и предложим условия.</p><div class="contact-actions">
+    <section class="contact" id="contact" aria-labelledby="contact-heading"><div class="shell contact-inner"><h2 id="contact-heading">Готовы к <span>сотрудничеству?</span></h2><p>Расскажите нам о своём бизнесе и задаче. Ответим в ближайшее время, подберём формат размещения и предложим условия.</p><div class="contact-actions">
       <a class="button" href="https://t.me/rybalko_iliya" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
       <a class="button button-outline" href="mailto:rybalko.collab@gmail.com">rybalko.collab@gmail.com</a>
     </div></div></section>
@@ -895,8 +1036,6 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
           </a>
         </nav></div></footer>
-  <script>const revealItems=document.querySelectorAll('.reveal');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.08});revealItems.forEach(item=>observer.observe(item))}else{revealItems.forEach(item=>item.classList.add('visible'))}</script>
-
   <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Просмотр выпуска" hidden>
     <div class="video-dialog">
       <button class="video-close" id="videoClose" type="button" aria-label="Закрыть видео">×</button>
@@ -905,13 +1044,35 @@
   </div>
 
   <script>
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    if ("IntersectionObserver" in window && !reducedMotion.matches) {
+      const revealTargets = document.querySelectorAll(
+        "#about header, .story-points li, .episode-label, .episode-card, .format-note h2, " +
+        ".trust-card, .heroes-strip, #statistics > .shell > header, .channel-metrics li, " +
+        ".mapbox > header, .audience-panels article, .placement-intro, .placement-option, " +
+        ".hero-invitation, .partner-intro, .format-card, .testimonial-gallery, .contact-inner"
+      );
+      const revealObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("reveal-on-scroll");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+      for (const target of revealTargets) {
+        if (target.getBoundingClientRect().top >= window.innerHeight) {
+          revealObserver.observe(target);
+        }
+      }
+    }
+
     const testimonialGallery = document.querySelector("#testimonial-gallery");
     const reviewControls = document.querySelector(".testimonial-controls");
     for (const button of reviewControls.querySelectorAll("[data-review-step]")) {
       button.addEventListener("click", () => {
         const [first, second] = testimonialGallery.children;
         const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-        const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+        const behavior = reducedMotion.matches ? "instant" : "smooth";
         testimonialGallery.scrollBy({left: step * Number(button.dataset.reviewStep), behavior});
       });
     }
