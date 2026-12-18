@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фильм о вас и вашем деле | Америка глазами иммигрантов</title>
+  <meta name="description" content="Документальный фильм об основателе и его бизнесе в США. Примеры, условия и этапы съёмки с Ильёй Рыбалко.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #171817;
+      --surface: #20211f;
+      --surface-dark: #0f100f;
+      --text: #f3f3ef;
+      --muted: #b6b8b3;
+      --accent: #e6b970;
+      --accent-hover: #edc784;
+      --on-accent: #211d16;
+      --line: rgb(255 255 255 / 14%);
+      --accent-surface: #302d25;
+      --accent-line: #665737;
+      --space: clamp(52px, 7vw, 94px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+    a { color: inherit; }
+    img { display: block; width: 100%; height: auto; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    [id] { scroll-margin-top: 85px; }
+    .shell { width: min(1100px, calc(100% - 56px)); margin-inline: auto; }
+    .section { padding-block: var(--space); }
+    .section + .section { border-top: 1px solid var(--line); }
+    h1, h2, h3 { line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
+    h1 { font-size: clamp(46px, 7vw, 92px); font-weight: 790; }
+    h2 { font-size: clamp(32px, 4.6vw, 58px); font-weight: 750; }
+    h3 { font-size: clamp(22px, 2.5vw, 33px); }
+    .lead { color: var(--muted); font-size: clamp(16px, 1.8vw, 21px); }
+    .label { color: var(--accent-hover); font-size: 13px; font-weight: 750; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 14px;
+      font-weight: 720;
+      text-align: center;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--accent-hover); }
+    .text-link { font-weight: 700; text-underline-offset: .22em; }
+    .text-link:hover { color: var(--accent-hover); }
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .masthead .shell, footer .shell { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .masthead .shell { min-height: 67px; }
+    .brand { display: block; flex: 0 0 auto; width: clamp(116px, 16vw, 160px); }
+    .nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.4vw, 32px); }
+    .nav a { min-height: 44px; display: inline-flex; align-items: center; color: rgba(255, 255, 255, .78); font-size: 13px; font-weight: 720; text-decoration: none; transition: color .18s; }
+    .nav a:hover, .nav a:focus-visible { color: var(--accent); }
+    footer a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); font-size: 14px; text-decoration: none; }
+    footer a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: .22em; }
+    .hero {
+      padding-top: clamp(44px, 5.1vw, 68px);
+      background: radial-gradient(ellipse at 50% 0%, rgb(230 185 112 / 17%), transparent 72%), var(--background);
+      text-align: center;
+    }
+    .hero h1 { margin: 12px auto 0; max-width: 15ch; }
+    .hero h1 em { display: block; color: var(--accent); font-style: normal; }
+    .hero .lead { max-width: 55ch; margin: 19px auto 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero .actions { justify-content: center; margin-top: 24px; }
+    .audience-proof { margin-top: clamp(28px, 5vw, 56px); padding-block: 18px; border-top: 1px solid var(--line); }
+    .project-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 0; list-style: none; }
+    .project-metrics li + li { border-left: 1px solid var(--line); }
+    .project-metrics strong, .project-metrics span { display: block; }
+    .project-metrics strong { color: var(--accent); font-size: clamp(22px, 3vw, 35px); line-height: 1.15; }
+    .project-metrics span { max-width: 30ch; margin: 6px auto 0; color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .films { position: relative; padding-block: 4px clamp(20px, 3vw, 32px); }
+    .cover-window { overflow-x: auto; scrollbar-width: thin; }
+    .cover-track { display: flex; width: max-content; }
+    .cover-strip {
+      display: flex;
+      gap: 10px;
+      padding: 0 10px 0 0;
+      list-style: none;
+    }
+    .cover-strip li { width: clamp(210px, 26vw, 390px); }
+    .cover-strip img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .cover-strip[aria-hidden], .cover-toggle { display: none; }
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+      .films.is-moving .cover-window { overflow: hidden; }
+      .films.is-moving .cover-track { animation: move-covers 60s linear infinite; }
+      .films.is-moving .cover-strip[aria-hidden] { display: flex; }
+      .films.is-moving .cover-toggle {
+        display: block;
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        min-width: 44px;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface-dark);
+        color: var(--text);
+        cursor: pointer;
+        opacity: 0;
+      }
+      .films:hover .cover-toggle, .cover-toggle:focus-visible { opacity: 1; }
+      .films.is-paused .cover-track { animation-play-state: paused; }
+    }
+    @keyframes move-covers {
+      to { transform: translateX(-50%); }
+    }
+    .episode-proof .intro, .results .intro { max-width: 850px; margin-inline: auto; text-align: center; }
+    .episode-proof h2, .results h2 { font-size: clamp(26px, 3.2vw, 44px); }
+    .episode-proof .lead, .results .lead { max-width: 54ch; margin-inline: auto; }
+    .episode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .episode-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform .28s ease, border-color .22s;
+    }
+    .episode-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .episode-card img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .episode-copy { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+    .episode-copy h3 { font-size: clamp(19px, 2vw, 23px); line-height: 1.16; }
+    .episode-copy p { margin-top: 9px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .episodes-action { margin-top: 24px; text-align: center; }
+    .video-dialog {
+      width: min(920px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .video-dialog::backdrop { background: rgb(0 0 0 / 85%); }
+    .video-close {
+      display: block;
+      margin: 0 0 8px auto;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--background);
+      color: var(--text);
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; }
+    @media (prefers-reduced-motion: reduce) {
+      .episode-card { transition: none; }
+      .episode-card:hover { transform: none; }
+    }
+    .results .testimonials-header { margin-top: 24px; }
+    .testimonials-header {
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:12px;
+    }
+    .testimonial-controls {display:flex;gap:8px}
+    .testimonial-controls[hidden] {display:none}
+    .testimonial-controls button {
+      width:42px;
+      height:42px;
+      border:1px solid #665737;
+      border-radius:50%;
+      background:#24241f;
+      color:#efc985;
+      font-size:20px;
+      cursor:pointer;
+    }
+    .testimonial-gallery {
+      margin-top: 12px;
+      overscroll-behavior-inline: contain;
+      display:grid;
+      grid-auto-flow:column;
+      grid-auto-columns:min(88%,440px);
+      align-items:start;
+      gap:16px;
+      overflow-x:auto;
+      padding-bottom:12px;
+      scroll-snap-type:x mandatory;
+      scrollbar-color:#665737 #24241f;
+    }
+    .testimonial {
+      min-width:0;
+      margin:0;
+      padding:10px;
+      border:1px solid #484238;
+      border-radius:16px;
+      background:#24241f;
+      scroll-snap-align:start;
+    }
+    .testimonial-shot {
+      position:relative;
+      overflow:hidden;
+      border-radius:9px;
+    }
+    .testimonial-shot img {
+      display:block;
+      width:100%;
+      height:auto;
+    }
+    .testimonial-shot[style]::after {
+      content:"";
+      position:absolute;
+      top:var(--date-top);
+      left:43%;
+      width:14%;
+      height:var(--date-height);
+      border-radius:4px;
+      background:var(--date-color);
+      pointer-events:none;
+    }
+    .testimonial figcaption {margin:8px 2px 1px;color:#c3c0b7;font-size:14px}
+    .intro { max-width: 720px; }
+    .intro .label, .price-box .label { margin-bottom: 10px; }
+    .intro .lead { margin-top: 13px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+    .card { padding: clamp(16px, 2.5vw, 27px); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .card h3 { font-size: clamp(21px, 2.35vw, 29px); }
+    .card p { margin-top: 9px; color: var(--muted); }
+    .distribution {
+      background: radial-gradient(ellipse at 50% 0, rgb(230 185 112 / 9%), transparent 65%), var(--surface);
+    }
+    .distribution .intro { max-width: 850px; margin-inline: auto; text-align: center; }
+    .distribution h2 { font-size: clamp(26px, 3.2vw, 44px); }
+    .distribution h2 span { color: var(--accent); }
+    .distribution .lead { max-width: 54ch; margin-inline: auto; }
+    .distribution .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .distribution .card { display: flex; flex-direction: column; background: var(--background); }
+    .distribution .card h3 { font-size: clamp(20px, 2vw, 25px); }
+    .distribution .card .use-sites { margin-top: auto; padding-top: 20px; color: var(--accent); font-size: 14px; font-weight: 700; }
+    .use-sites span { text-decoration: underline; text-underline-offset: 4px; }
+    .production-layout, .faq-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(23px, 6vw, 90px); }
+    .stages { padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+    .stages li {
+      display: grid;
+      grid-template-columns: 33px minmax(0, 1fr);
+      align-items: start;
+      gap: 12px;
+      padding-block: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .stage-number {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--accent-surface);
+      color: var(--accent-hover);
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .stages h3 { font-size: clamp(19px, 2.1vw, 25px); line-height: 1.18; }
+    .stages p { margin-top: 6px; color: var(--muted); }
+    .package { background: var(--surface); }
+    .price-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+      gap: clamp(24px, 5vw, 60px);
+      align-items: center;
+      padding: clamp(22px, 5vw, 55px);
+      border: 1px solid var(--accent-line);
+      border-radius: 16px;
+      background: var(--accent-surface);
+    }
+    .price-box .price { margin-top: 12px; color: var(--accent-hover); font-size: clamp(27px, 4.5vw, 48px); font-weight: 780; line-height: 1; }
+    .price-box .lead { font-size: 16px; }
+    .price-box .button { margin-top: 17px; }
+    .offer-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; padding: 0; list-style: none; }
+    .offer-strip li { padding: clamp(13px, 2vw, 22px); border: 1px solid var(--line); border-radius: 12px; background: var(--background); }
+    .offer-strip strong, .offer-strip span { display: block; }
+    .offer-strip strong { font-size: clamp(16px, 2.15vw, 23px); line-height: 1.2; }
+    .offer-strip span { margin-top: 5px; color: var(--muted); font-size: 14px; }
+    .faq-list { border-bottom: 1px solid var(--line); }
+    .faq-list details { padding-inline: 3px; border-top: 1px solid var(--line); }
+    .faq-list summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; min-height: 48px; padding-block: 12px; cursor: pointer; list-style: none; font-weight: 700; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; color: var(--accent-hover); font-size: 22px; line-height: 1; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list p { margin-bottom: 16px; color: var(--muted); }
+    footer { background: var(--surface-dark); border-top: 1px solid var(--line); }
+    footer .shell { min-height: 70px; font-size: 14px; flex-wrap: wrap; }
+    @media (max-width: 960px) {
+      .distribution .cards, .episode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      .masthead .nav { gap: 16px; }
+      .nav a { font-size: 13px; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: calc(100% - 32px); }
+      .masthead .shell { min-height: 61px; gap: 10px; }
+      .masthead .button { min-height: 44px; padding-inline: 12px; }
+      .nav { display: none; }
+      .hero h1 { font-size: clamp(42px, 10.4vw, 67px); }
+      .hero .lead { margin-top: 15px; }
+      .project-metrics { grid-template-columns: minmax(0, 1fr); gap: 10px; text-align: left; }
+      .project-metrics li { display: grid; grid-template-columns: minmax(85px, .4fr) 1fr; gap: 12px; align-items: center; }
+      .project-metrics li + li { border-left: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+      .project-metrics span { max-width: none; margin: 0; }
+      .offer-strip { grid-template-columns: minmax(0, 1fr); }
+      .cover-strip li { width: min(76vw, 320px); }
+      .episode-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: min(76vw, 320px);
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-inline: contain;
+        padding: 4px 4px 9px;
+        margin-inline: -4px;
+      }
+      .episode-card { scroll-snap-align: start; }
+      .episode-card:hover { transform: none; }
+      .cards, .distribution .cards, .results .cards, .production-layout, .faq-layout, .price-box { grid-template-columns: minmax(0, 1fr); }
+      footer .shell { gap: 0 16px; padding-block: 9px; }
+    }
+
+    /* Featured film: the idea, the hero, and the business. */
+    .film-study { background: var(--surface); }
+    .film-study .intro { max-width: 850px; margin: 0 auto 32px; text-align: center; }
+    .film-study h2 { font-size: clamp(28px, 3.2vw, 44px); }
+    .film-study h2 span { color: var(--accent); }
+    .film-study .intro .lead { max-width: 60ch; margin-inline: auto; }
+    .study-feature { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 56px); align-items: center; }
+    .study-cover { position: relative; isolation: isolate; display: block; overflow: hidden; border-radius: 13px; border: 1px solid var(--line); text-decoration: none; background: var(--surface-dark); }
+    .study-cover img { aspect-ratio: 16/9; object-fit: cover; transition: transform .3s ease; }
+    .study-cover:hover img { transform: scale(1.025); }
+    .study-play { position: absolute; inset: auto 12px 12px auto; display: flex; align-items: center; justify-content: flex-end; }
+    .study-play span { display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px; border-radius: 30px; background: #141513e8; color: white; border: 1px solid #ffffff55; font-weight: 700; font-size: 14px; box-shadow: 0 4px 24px #0006; }
+    .study-cover:hover .study-play span { background: var(--accent); color: var(--on-accent); }
+    .study-feature h3 { margin: 10px 0 14px; font-size: clamp(26px, 3.1vw, 40px); }
+    .study-feature p:not(.label) { color: var(--muted); }
+    .study-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 22px; }
+    .study-facts strong { display: block; color: var(--accent); font-size: clamp(22px, 2.8vw, 32px); line-height: 1.15; letter-spacing: -.035em; }
+    .study-facts span { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .study-gallery { margin-top: 34px; }
+    .study-gallery-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .study-gallery-head p { color: var(--muted); font-size: 13px; font-weight: 650; }
+    .study-gallery-controls { display: flex; gap: 8px; }
+    .study-gallery-controls[hidden] { display: none; }
+    .study-gallery-controls button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--text); background: transparent; font: 21px/1 system-ui; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+    .study-gallery-controls button:hover:not(:disabled) { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+    .study-gallery-controls button:disabled { opacity: .32; cursor: default; }
+    .study-stills { display: grid; grid-auto-flow: column; grid-auto-columns: 38%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: var(--accent-line) transparent; padding-bottom: 9px; cursor: grab; }
+    .study-stills.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+    .study-stills figure { overflow: hidden; background: var(--surface-dark); border-radius: 10px; aspect-ratio: 16/9; scroll-snap-align: start; min-width: 0; }
+    .study-stills img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .study-structure { margin: clamp(26px,4vw,44px) auto 0; }
+    .study-idea, .study-final { max-width: 850px; margin-inline: auto; text-align: center; }
+    .study-idea h3, .study-final h3 { font-size: clamp(24px,2.8vw,34px); margin-top: 8px; }
+    .study-idea p:not(.label), .study-final p:not(.label) { color: var(--muted); margin: 10px auto 0; max-width: 66ch; }
+    .study-connector { width: 1px; height: 28px; background: linear-gradient(var(--accent-line),var(--accent)); margin: 14px auto; position: relative; }
+    .study-connector::after { content: ''; position: absolute; bottom: 0; left: -3px; width: 7px; height: 7px; transform: rotate(45deg); border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+    .study-structure .cards { margin: 0; gap: 12px; }
+    .study-structure .card { background: var(--background); padding: clamp(16px,2vw,23px); }
+    .study-structure .card .label { margin: 0 0 10px; color: var(--accent); }
+    .study-structure .card h3 { font-size: clamp(21px,2.1vw,25px); }
+    .study-structure .card p:not(.label) { font-size: 15px; }
+    .study-final { padding: 20px clamp(16px,3vw,32px); border: 1px solid var(--accent-line); background: var(--accent-surface); border-radius: 12px; }
+    .study-final h3 { color: var(--text); }
+    .study-benefits.distribution { background: none; margin-top: 0; border-top: 0; padding-top: 0; }
+    .study-benefits-title { font-size: clamp(25px,2.8vw,36px); text-align: center; }
+    .study-benefits-lead { color: var(--muted); text-align: center; margin: 10px auto 0; max-width: 64ch; }
+    .study-benefits .cards { margin-top: 22px; }
+    .study-benefits .card { padding: clamp(16px, 2vw, 23px); }
+    .study-benefits .card p { font-size: 15px; }
+    .study-benefits .card .use-sites { font-size: 13px; padding-top: 13px; }
+
+    @media (max-width: 720px) {
+      .study-feature { grid-template-columns: 1fr; }
+      .film-study .intro { margin-bottom: 24px; }
+      .study-gallery { margin-top: 24px; }
+      .study-stills { grid-auto-columns: 82%; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .study-cover img { transition: none; } .study-cover:hover img { transform: none; } }
+
+    .study-connector-benefits { height: 38px; margin: 16px auto; }
+    @media (prefers-reduced-motion: no-preference) {
+      .film-study .study-reveal { opacity: 0; translate: 0 22px; transition: opacity .65s ease-out, translate .65s cubic-bezier(.22,.61,.36,1); transition-delay: var(--reveal-delay,0ms); }
+      .film-study .study-reveal.is-visible { opacity: 1; translate: 0 0; }
+      .film-study .study-reveal:focus-within { opacity: 1; translate: 0 0; transition-delay: 0ms; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <a class="brand" href="../cooperation/">
+        <img src="../assets/america-logo-cooperation.png" alt="Америка глазами иммигрантов" width="2164" height="727">
+      </a>
+      <nav class="nav" aria-label="Разделы страницы">
+        <a href="#films">Фильмы</a>
+        <a href="#production">Этапы</a>
+        <a href="#offer">Условия</a>
+      </nav>
+      <a class="button" href="https://t.me/rybalko_iliya">Написать Илье</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="shell">
+        <p class="label">Документальный выпуск проекта «Америка глазами иммигрантов»</p>
+        <h1 id="title">Фильм о вас <em>и вашем деле</em></h1>
+        <p class="lead">Илья Рыбалко покажет, как вы построили бизнес в США и как он работает сегодня. Фильм выйдет на нашем YouTube-канале и продолжит знакомить зрителей с вашим делом после премьеры.</p>
+        <div class="actions">
+          <a class="button" href="#offer">Обсудить фильм</a>
+        </div>
+        <div class="audience-proof">
+          <ul class="project-metrics" aria-label="Аудитория проекта">
+            <li><strong>150 тыс.+</strong><span>подписчиков на всех площадках</span></li>
+            <li><strong>15,36 млн</strong><span>просмотров на основном YouTube-канале</span></li>
+            <li><strong>191,7 тыс.</strong><span>просмотров длинных выпусков из США за 90 дней по 23 ноября 2026 года</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="films" id="films" aria-label="Обложки выпусков">
+      <div class="cover-window" tabindex="0" role="region" aria-label="Лента обложек">
+        <div class="cover-track">
+          <ul class="cover-strip" role="list">
+            <li><img src="../assets/armoglaze-case-cover.png" alt="Бизнес на реставрации ванн" width="1672" height="941" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/pGV8R9EzU_E/maxresdefault.jpg" alt="Как работяга делает $5 000 в день" width="1280" height="720" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/dj2gjyJxyYs/maxresdefault.jpg" alt="Один день с копом в Америке" width="1280" height="720" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/XAkRzVGAb8k/mqdefault.jpg" alt="Авторазборка на Гавайях" width="320" height="180" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/niZFxjP5GLc/maxresdefault.jpg" alt="Дальнобойщик в США" width="1280" height="720" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/B3I19OY3ZfA/maxresdefault.jpg" alt="Жизнь на лодке в США" width="1280" height="720" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/dIQ4jvRhXPM/maxresdefault.jpg" alt="Армия США изнутри" width="1280" height="720" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/Vd0ScTl6X94/maxresdefault.jpg" alt="Жизнь на Аляске" width="1280" height="720" decoding="async"></li>
+            <li><img src="https://i.ytimg.com/vi/HTd1gQ5xtAI/maxresdefault.jpg" alt="Специальный выпуск проекта" width="1280" height="720" decoding="async"></li>
+          </ul>
+        </div>
+      </div>
+      <button class="cover-toggle" type="button" aria-label="Пауза движения обложек"><span aria-hidden="true">Ⅱ</span></button>
+    </section>
+
+    <section class="section film-study" id="film-study" aria-labelledby="study-title">
+      <div class="shell">
+        <header class="intro">
+          <p class="label">Почему предприниматели говорят «да»</p>
+          <h2 id="study-title">Как мы превращаем бизнес в историю, которая <span>работает годами</span></h2>
+          <p class="lead">На примере одного фильма покажем, как интересная история знакомит зрителя с вашим делом и продолжает работать после премьеры.</p>
+        </header>
+        <div class="study-feature">
+          <a class="study-cover" href="https://www.youtube.com/watch?v=XAkRzVGAb8k" data-video-id="XAkRzVGAb8k" aria-label="Смотреть фильм Король свалки на Гавайях" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/XAkRzVGAb8k/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/XAkRzVGAb8k/mqdefault.jpg" width="1280" height="720" alt="Обложка выпуска об авторазборке на Гавайях" loading="lazy" decoding="async">
+            <span class="study-play"><span>▶&nbsp; Смотреть фильм</span></span>
+          </a>
+          <div>
+            <p class="label">Анатомия одного фильма · Гавайи</p>
+            <h3>Король свалки на Гавайях</h3>
+            <p>Антон построил бизнес на разборке автомобилей и отправляет запчасти по всему миру. В фильме раскрываем, как на райских островах устроено такое необычное предприятие.</p>
+            <div class="study-facts">
+              <div><strong>94,4 тыс.</strong><span>просмотров фильма</span></div>
+              <div><strong>15,5 тыс. ч</strong><span>суммарное время просмотра</span></div>
+            </div>
+
+          </div>
+        </div>
+        <div class="study-gallery" id="hawaii-gallery">
+          <div class="study-gallery-head">
+            <p>Кадры из фильма</p>
+            <div class="study-gallery-controls" hidden>
+              <button type="button" data-still-step="-1" aria-label="Предыдущий кадр" aria-controls="hawaii-stills">←</button>
+              <button type="button" data-still-step="1" aria-label="Следующий кадр" aria-controls="hawaii-stills">→</button>
+            </div>
+          </div>
+          <div class="study-stills" id="hawaii-stills" role="region" aria-label="Галерея кадров из фильма" tabindex="0">
+            <figure><img src="../assets/film/hawaii/2026-12-18_10-28-40.webp" alt="Кадр из смонтированного фильма об авторазборке" width="2048" height="1138" loading="lazy" decoding="async" draggable="false"></figure>
+            <figure><img src="../assets/film/hawaii/2026-12-18_10-31-05.webp" alt="Илья и Антон во время интервью на террасе" width="2048" height="1127" loading="lazy" decoding="async" draggable="false"></figure>
+            <figure><img src="../assets/film/hawaii/2026-12-18_10-29-45.webp" alt="Антон показывает работу авторазборки" width="2048" height="1143" loading="lazy" decoding="async" draggable="false"></figure>
+            <figure><img src="../assets/film/hawaii/2026-12-18_10-32-01.webp" alt="Антон на фоне океана на Гавайях" width="2048" height="1143" loading="lazy" decoding="async" draggable="false"></figure>
+            <figure><img src="../assets/film/hawaii/2026-12-18_10-29-14.webp" alt="Разговор Ильи и Антона в автомобиле" width="2048" height="1140" loading="lazy" decoding="async" draggable="false"></figure>
+            <figure><img src="../assets/film/hawaii/2026-12-18_10-30-18.webp" alt="Антон рассказывает о своей жизни и показывает дом" width="2048" height="1139" loading="lazy" decoding="async" draggable="false"></figure>
+          </div>
+        </div>
+        <div class="study-structure" id="format" aria-labelledby="format-title">
+          <div class="study-idea">
+            <p class="label">Идея фильма</p>
+            <h3 id="format-title">Находим историю, которая вызывает интерес</h3>
+            <p>Авторазборка среди райских островов — необычный бизнес, который хочется понять. Через этот контраст знакомим зрителя с Антоном и его делом.</p>
+          </div>
+          <div class="study-connector" aria-hidden="true"></div>
+          <div class="cards">
+            <article class="card">
+              <p class="label">Прошлое</p>
+              <h3>Человек за бизнесом</h3>
+              <p>С чего вы начинали, как пришли к профессии и построили своё дело. Через личный путь зритель знакомится с вами и понимает, какой опыт стоит за бизнесом.</p>
+            </article>
+            <article class="card">
+              <p class="label">Настоящее</p>
+              <h3>Бизнес в действии</h3>
+              <p>Знакомим с командой, показываем продукт, рабочие процессы и экономику бизнеса. Зритель видит, как всё устроено изнутри и чем вы отличаетесь.</p>
+            </article>
+            <article class="card">
+              <p class="label">Будущее</p>
+              <h3>Видение предпринимателя</h3>
+              <p>Раскрываем цели, новые направления и планы развития. Клиенты, партнёры и будущие сотрудники узнают, каким вы видите будущее компании.</p>
+            </article>
+          </div>
+          <div class="study-connector" aria-hidden="true"></div>
+          <div class="study-final">
+            <p class="label">Готовый фильм</p>
+            <h3>Превращаем всё это в цельную историю</h3>
+            <p>Соединяем интервью и рабочие сцены, выстраиваем драматургию, подбираем название и обложку. История привлекает внимание к вашему бизнесу и остаётся доступной зрителям после премьеры.</p>
+          </div>
+        </div>
+        <div class="study-connector study-connector-benefits" aria-hidden="true"></div>
+        <div class="study-benefits distribution" id="distribution">
+          <h3 class="study-benefits-title">Что фильм даёт вашему бизнесу</h3>
+          <p class="study-benefits-lead">После премьеры история продолжает знакомить новых зрителей с вами и вашим делом.</p>
+          <div class="cards">
+          <article class="card"><h3>Вас находят новые зрители</h3><p>Фильм остаётся на канале. Вас продолжают находить через поиск и рекомендации.</p></article>
+          <article class="card"><h3>Отснятые материалы остаются у вас</h3><p>Используйте материалы фильма для продвижения своего бизнеса.</p><p class="use-sites"><span>Ваш сайт</span> · <span>ваши соцсети</span> · <span>реклама</span> · <span>презентации</span></p></article>
+          <article class="card"><h3>Новые клиенты и партнёры</h3><p>Фильм может приводить обращения от клиентов, партнёров и будущих сотрудников спустя время после премьеры.</p></article>
+          <article class="card"><h3>Доверие к вашему бизнесу</h3><p>Зрители заранее знакомятся с вами, командой и вашей работой. Это помогает сформировать доверие.</p></article>
+        </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <section class="section episode-proof" id="popular-episodes" aria-labelledby="popular-title">
+      <div class="shell">
+        <header class="intro">
+          <p class="label">Наши работы</p>
+          <h2 id="popular-title">Фильмы о бизнесе в США</h2>
+          <p class="lead">От транспорта и авиации до недвижимости и индустрии красоты. Показываем, как предприниматели строят и развивают своё дело в США.</p>
+        </header>
+        <div class="episode-grid">
+          <a class="episode-card" href="https://www.youtube.com/watch?v=niZFxjP5GLc" data-video-id="niZFxjP5GLc" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/niZFxjP5GLc/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/niZFxjP5GLc/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+            <div class="episode-copy">
+              <h3>Транспортная компания в США</h3>
+              <p>Показали бизнес изнутри, рабочие процессы и путь предпринимателя в транспортной индустрии.</p>
+            </div>
+          </a>
+          <a class="episode-card" href="https://www.youtube.com/watch?v=iqiGGM9zUt0" data-video-id="iqiGGM9zUt0" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/iqiGGM9zUt0/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/iqiGGM9zUt0/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+            <div class="episode-copy">
+              <h3>Вертолётный бизнес в США</h3>
+              <p>Рассказали историю предпринимателя через его профессию, организацию экскурсионных полётов и работу с клиентами.</p>
+            </div>
+          </a>
+          <a class="episode-card" href="https://www.youtube.com/watch?v=S-xxBkvieRc" data-video-id="S-xxBkvieRc" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/S-xxBkvieRc/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/S-xxBkvieRc/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+            <div class="episode-copy">
+              <h3>Fuse Service</h3>
+              <p>Познакомили зрителей с основателем сервисного бизнеса и показали, как устроена работа компании.</p>
+            </div>
+          </a>
+          <a class="episode-card" href="https://www.youtube.com/watch?v=nCm4Fops-hc" data-video-id="nCm4Fops-hc" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/nCm4Fops-hc/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/nCm4Fops-hc/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+            <div class="episode-copy">
+              <h3>Недвижимость и флиппинг в США</h3>
+              <p>Раскрыли, как предприниматели помогают покупать недвижимость, инвестировать и находить финансирование для флиппинга.</p>
+            </div>
+          </a>
+          <a class="episode-card" href="https://www.youtube.com/watch?v=5JygmCaG3e0" data-video-id="5JygmCaG3e0" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/5JygmCaG3e0/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/5JygmCaG3e0/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+            <div class="episode-copy">
+              <h3>Маникюрный бизнес в США</h3>
+              <p>Раскрыли личную историю основательницы и особенности развития бизнеса в индустрии красоты.</p>
+            </div>
+          </a>
+          <a class="episode-card" href="https://www.youtube.com/watch?v=ZAzQRZUgW_8" data-video-id="ZAzQRZUgW_8" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/ZAzQRZUgW_8/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/ZAzQRZUgW_8/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+            <div class="episode-copy">
+              <h3>ArmoGlaze — реставрация ванн</h3>
+              <p>Показали, как работает бизнес по реставрации ванн и чем эта услуга интересна клиентам.</p>
+            </div>
+          </a>
+        </div>
+        <div class="episodes-action">
+
+          <a class="button" href="https://www.youtube.com/@Iliya_Rybalko/videos" target="_blank" rel="noopener noreferrer">Смотреть все выпуски&nbsp;→</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results" aria-labelledby="results-title">
+      <div class="shell">
+        <header class="intro">
+          <p class="label">Опыт наших героев</p>
+          <h2 id="results-title">Что произошло после выхода</h2>
+          <p class="lead">После премьеры герои рассказывают нам, какие возможности открылись для их бизнеса.</p>
+        </header>
+        <div class="testimonials-header">
+          <div class="testimonial-controls" hidden>
+            <button type="button" data-review-step="-1" aria-label="Предыдущий отзыв" aria-controls="testimonial-gallery">←</button>
+            <button type="button" data-review-step="1" aria-label="Следующий отзыв" aria-controls="testimonial-gallery">→</button>
+          </div>
+        </div>
+        <div class="testimonial-gallery" id="testimonial-gallery" role="group" aria-label="Галерея отзывов" tabindex="0">
+          <figure class="testimonial">
+            <div class="testimonial-shot" style="--date-top:31.3%;--date-height:3.7%;--date-color:#1d1a25">
+              <img src="../assets/testimonials/sasha.jpg" width="1320" height="1064" alt="Сообщение Саши: после выпуска нашли четырёх партнёров по франшизе." loading="lazy" decoding="async">
+            </div>
+            <figcaption>Саша · обменный сервис</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <div class="testimonial-shot" style="--date-top:46.5%;--date-height:5.2%;--date-color:#2a1e26">
+              <img src="../assets/testimonials/eric.jpg" width="1320" height="776" alt="Сообщение Эрика: после интервью закрыли сделку по дому на 420 тысяч долларов и обрабатывают заявки." loading="lazy" decoding="async">
+            </div>
+            <figcaption>Эрик · недвижимость</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <div class="testimonial-shot" style="--date-top:43.6%;--date-height:5.3%;--date-color:#251b1d">
+              <img src="../assets/testimonials/dima.jpg" width="1320" height="794" alt="Сообщение Димы: после интервью набрали водителей и владельцев-операторов и стали заметнее в своей отрасли." loading="lazy" decoding="async">
+            </div>
+            <figcaption>Дима · грузоперевозки</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <div class="testimonial-shot">
+              <img src="../assets/testimonials/artem.jpg" width="1320" height="938" alt="Сообщение Артёма: после двух выпусков провёл три платные консультации и получил предложения о партнёрстве." loading="lazy" decoding="async">
+            </div>
+            <figcaption>Артём · клининг, Ирвайн</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <div class="testimonial-shot" style="--date-top:26.6%;--date-height:5.2%;--date-color:#211925">
+              <img src="../assets/testimonials/denis.jpg" width="1314" height="809" alt="Сообщение Дениса: после видео про Тибет продали все места на туры на следующий год." loading="lazy" decoding="async">
+            </div>
+            <figcaption>Денис Грачев · туры</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <div class="testimonial-shot" style="--date-top:40.7%;--date-height:8.5%;--date-color:#211824">
+              <img src="../assets/testimonials/nikita.jpg" width="1320" height="498" alt="Сообщение Никиты: привлекли инвесторов в проект." loading="lazy" decoding="async">
+            </div>
+            <figcaption>Никита · герой выпуска</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <div class="testimonial-shot">
+              <img src="../assets/testimonials/participant.jpg" width="1250" height="387" alt="Сообщение героя выпуска: доход вырос с 5 до 20 тысяч долларов, клиенты записаны на месяц вперёд." loading="lazy" decoding="async">
+            </div>
+            <figcaption>Герой выпуска</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="production" aria-labelledby="production-title">
+      <div class="shell production-layout">
+        <header class="intro">
+          <p class="label">Как мы работаем</p>
+          <h2 id="production-title">От первого разговора до премьеры</h2>
+          <p class="lead">На съёмку приезжает сам Илья Рыбалко. Он ведёт интервью и снимает на две камеры, поэтому в кадре может сохранить атмосферу обычного рабочего дня, а на локации не нужно размещать большую съёмочную группу. Подготовку, монтаж и публикацию берём на себя.</p>
+        </header>
+        <ol class="stages" role="list">
+          <li><span class="stage-number" aria-hidden="true">1</span><div><h3>Знакомимся</h3><p>Вы рассказываете о своём деле и о том, что зрителю важно о нём понять.</p></div></li>
+          <li><span class="stage-number" aria-hidden="true">2</span><div><h3>Находим историю и готовим съёмку</h3><p>Выбираем тему и готовим вопросы о вашем пути, нынешнем бизнесе и планах на будущее. Вместе определяем локации, героев и рабочие сцены.</p></div></li>
+          <li><span class="stage-number" aria-hidden="true">3</span><div><h3>Снимаем</h3><p>Илья сам ведёт интервью и снимает на две камеры. Вместе с вами он знакомится с командой, показывает, как работает ваш бизнес, и раскрывает продукт или услугу в действии.</p></div></li>
+          <li><span class="stage-number" aria-hidden="true">4</span><div><h3>Монтируем</h3><p>Собираем историю из интервью и рабочих сцен, отбираем эпизоды для коротких роликов.</p></div></li>
+          <li><span class="stage-number" aria-hidden="true">5</span><div><h3>Публикуем</h3><p>Выпускаем полный фильм и короткие видео на площадках проекта.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section package" id="offer" aria-labelledby="offer-title">
+      <div class="shell">
+        <ul class="offer-strip" aria-label="Что входит в пакет">
+          <li><strong>1 съёмочный день</strong><span>Илья снимает на две камеры на вашей локации</span></li>
+          <li><strong>Полный фильм</strong><span>На YouTube проекта</span></li>
+          <li><strong>10 коротких видео</strong><span>С публикацией в Reels, Shorts и TikTok проекта</span></li>
+        </ul>
+        <div class="price-box">
+          <div>
+            <p class="label">Условия сотрудничества</p>
+            <h2 id="offer-title">Расскажите о своём деле</h2>
+            <p class="price">от $3 900</p>
+          </div>
+          <div>
+            <p class="lead">Напишите Илье, в каком городе работаете, чем занимаетесь и что хотели бы показать в фильме.</p>
+            <a class="button" href="https://t.me/rybalko_iliya">Обсудить фильм с Ильёй ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="shell faq-layout">
+        <header class="intro">
+          <p class="label">Для будущих героев</p>
+          <h2 id="faq-title">Вопросы перед съёмкой</h2>
+          <p class="lead">О том, как подготовиться к съёмке, сколько времени она займёт и какие материалы вы получите.</p>
+        </header>
+        <div class="faq-list">
+          <details><summary>Что можно снять, если у меня обычный бизнес?</summary><p>Вместе найдём то, что ваши клиенты редко видят. Например, как вы берётесь за сложный заказ или чему учите сотрудников.</p></details>
+          <details><summary>Нужно ли готовить речь?</summary><p>Темы обсуждаем заранее. На съёмке вы разговариваете с Ильёй и показываете свою работу.</p></details>
+          <details><summary>Сколько времени понадобится от меня и команды?</summary><p>В пакет входит один съёмочный день. На подготовке определим, кто нужен в кадре в каждой сцене.</p></details>
+          <details><summary>Когда выйдет фильм и какие материалы я получу?</summary><p>Срок выхода, порядок согласования и состав материалов, которые передадим вам для дальнейшего использования, обсуждаем до съёмки.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <p>Америка глазами иммигрантов</p>
+      <a href="../">На главную</a>
+      <a href="../cooperation/">Другие форматы сотрудничества</a>
+    </div>
+  </footer>
+  <dialog class="video-dialog" id="episode-dialog" aria-label="Просмотр выпуска">
+    <button class="video-close" type="button" aria-label="Закрыть видео" autofocus>×</button>
+    <iframe class="video-frame" title="Выпуск проекта" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </dialog>
+  <script>
+    const episodeDialog = document.querySelector('#episode-dialog');
+    const episodeFrame = episodeDialog.querySelector('.video-frame');
+    episodeDialog.querySelector('.video-close').addEventListener('click', () => episodeDialog.close());
+    episodeDialog.addEventListener('close', () => episodeFrame.removeAttribute('src'));
+    for (const card of document.querySelectorAll('.episode-card, .study-cover')) {
+      card.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof episodeDialog.showModal !== 'function') return;
+        event.preventDefault();
+        episodeFrame.src = `https://www.youtube-nocookie.com/embed/${card.dataset.videoId}?autoplay=1&rel=0`;
+        episodeDialog.showModal();
+      });
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Reveal the film case once, as its elements enter the viewport.
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const study = document.querySelector('.film-study');
+      const targets = [
+        '.intro', '.study-cover', '.study-feature > div',
+        '.study-gallery', '.study-idea', '.study-structure .card',
+        '.study-connector', '.study-final', '.study-benefits-title',
+        '.study-benefits-lead', '.study-benefits .card'
+      ];
+      const items = study.querySelectorAll(targets.join(', '));
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: 0.12 });
+      for (const item of items) {
+        // Stagger siblings on the same row without delaying individual sections.
+        const group = item.parentElement;
+        if (group.matches('.cards')) {
+          const index = Array.from(group.children).indexOf(item);
+          item.style.setProperty('--reveal-delay', (index * 95) + 'ms');
+        }
+        item.classList.add('study-reveal');
+        observer.observe(item);
+      }
+      reducedMotion.addEventListener('change', event => {
+        if (!event.matches) return;
+        observer.disconnect();
+        for (const item of items) item.classList.add('is-visible');
+      });
+    }
+
+
+    // Horizontal film-still gallery.
+    const stills = document.querySelector('#hawaii-stills');
+    const stillControls = document.querySelector('.study-gallery-controls');
+    const [stillPrev, stillNext] = stillControls.querySelectorAll('button');
+    const updateStillControls = () => {
+      stillPrev.disabled = stills.scrollLeft <= 2;
+      stillNext.disabled = stills.scrollLeft + stills.clientWidth >= stills.scrollWidth - 2;
+    };
+    for (const button of [stillPrev, stillNext]) {
+      button.addEventListener('click', () => {
+        const first = stills.children[0], second = stills.children[1];
+        if (!second) return;
+        const step = second.offsetLeft - first.offsetLeft;
+        stills.scrollBy({left: step * Number(button.dataset.stillStep), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+      });
+    }
+    stills.addEventListener('scroll', updateStillControls, {passive: true});
+    window.addEventListener('resize', updateStillControls);
+    stillControls.hidden = false;
+    updateStillControls();
+    let dragStart = null;
+    stills.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      dragStart = {x: event.clientX, left: stills.scrollLeft, id: event.pointerId};
+      stills.setPointerCapture(event.pointerId);
+      stills.classList.add('is-dragging');
+    });
+    stills.addEventListener('pointermove', event => {
+      if (dragStart && event.pointerId === dragStart.id) stills.scrollLeft = dragStart.left - (event.clientX - dragStart.x);
+    });
+    const finishDrag = () => {
+      dragStart = null;
+      stills.classList.remove('is-dragging');
+    };
+    stills.addEventListener('pointerup', finishDrag);
+    stills.addEventListener('pointercancel', finishDrag);
+    stills.addEventListener('lostpointercapture', finishDrag);
+
+    const testimonialGallery = document.querySelector('#testimonial-gallery');
+    const reviewControls = document.querySelector('.testimonial-controls');
+    for (const button of reviewControls.querySelectorAll('[data-review-step]')) {
+      button.addEventListener('click', () => {
+        const [first, second] = testimonialGallery.children;
+        const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+        testimonialGallery.scrollBy({ left: step * Number(button.dataset.reviewStep), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      });
+    }
+    reviewControls.hidden = false;
+
+    for (const img of document.querySelectorAll('img[data-fallback]')) {
+      const useFallback = () => {
+        const fallback = img.dataset.fallback;
+        if (fallback) {
+          delete img.dataset.fallback;
+          img.src = fallback;
+        }
+      };
+      img.addEventListener('error', useFallback);
+      if (img.complete && img.naturalWidth === 0) useFallback();
+    }
+
+    const gallery = document.querySelector('.films');
+    const viewport = gallery.querySelector('.cover-window');
+    const track = gallery.querySelector('.cover-track');
+    const toggle = gallery.querySelector('.cover-toggle');
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover)');
+    const duplicate = track.firstElementChild.cloneNode(true);
+    duplicate.setAttribute('aria-hidden', 'true');
+    track.append(duplicate);
+
+    function syncGallery() {
+      gallery.classList.toggle('is-moving', motion.matches);
+      if (motion.matches) {
+        viewport.scrollLeft = 0;
+        viewport.removeAttribute('tabindex');
+      } else {
+        viewport.tabIndex = 0;
+      }
+    }
+
+    toggle.addEventListener('click', () => {
+      const paused = gallery.classList.toggle('is-paused');
+      toggle.setAttribute('aria-label', paused ? 'Возобновить движение обложек' : 'Пауза движения обложек');
+      toggle.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+    });
+    motion.addEventListener('change', syncGallery);
+    syncGallery();
+  </script>
+</body>
+</html>
